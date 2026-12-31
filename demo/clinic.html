@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Sample Demo — Skin & Hair Clinic AI Enquiry Assistant by Tej</title>
+<style>
+  :root{
+    --green:#075e54; --green2:#128c7e; --accent:#25d366; --accent-dark:#1da851;
+    --bg:#f0f2f5; --card:#ffffff; --ink:#111b21; --muted:#54656f; --line:#d9dee2;
+    --chat-bg:#ece5dd; --bubble-in:#ffffff; --bubble-out:#d9fdd3;
+    --chip:#ffffff; --warn-bg:#fff3cd; --warn-ink:#664d03;
+    --shadow:0 10px 30px rgba(11,20,26,.14);
+    color-scheme:light dark;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --green:#1f2c34; --green2:#00a884; --bg:#0b141a; --card:#1f2c34; --ink:#e9edef;
+      --muted:#aebac1; --line:#2a3942; --chat-bg:#0b141a; --bubble-in:#1f2c34;
+      --bubble-out:#005c4b; --chip:#1f2c34; --warn-bg:#3a2f10; --warn-ink:#ffe08a;
+      --shadow:0 10px 30px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.45;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,input,select,textarea{font:inherit}
+  button{min-height:40px;cursor:pointer}
+  a{color:var(--green2)}
+  .wrap{max-width:1080px;margin:0 auto;padding:16px 14px 36px}
+
+  /* ---------- header ---------- */
+  header.hero{
+    background:linear-gradient(135deg,var(--green),var(--green2));
+    color:#fff;border-radius:18px;padding:20px 18px;box-shadow:var(--shadow);
+  }
+  @media (prefers-color-scheme:dark){header.hero{background:linear-gradient(135deg,#0b3d36,#005c4b)}}
+  .sample-tag{
+    display:inline-block;background:#ffd54f;color:#3e2f00;font-weight:700;font-size:.72rem;
+    letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;
+  }
+  header.hero h1{margin:10px 0 6px;font-size:1.45rem;line-height:1.2}
+  header.hero p{margin:0;color:#e6f4f1;max-width:640px;font-size:.96rem}
+  header.hero .by{margin-top:12px;font-size:.9rem;color:#e6f4f1}
+  header.hero .by a{color:#fff;font-weight:700;text-underline-offset:3px;padding:6px 0;display:inline-block}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+  .step .n{
+    width:26px;height:26px;border-radius:50%;background:var(--accent);color:#06351c;
+    font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.85rem;margin-bottom:8px;
+  }
+  .step b{display:block;font-size:.92rem}
+  .step span{color:var(--muted);font-size:.85rem}
+  @media (max-width:640px){
+    header.hero{padding:16px 15px}
+    header.hero h1{font-size:1.28rem}
+    header.hero p{font-size:.9rem}
+    .steps{gap:7px;margin:10px 0}
+    .step{padding:9px 8px}
+    .step b{font-size:.8rem;line-height:1.25}
+    .step span{display:none}
+    .step .n{width:22px;height:22px;font-size:.75rem;margin-bottom:6px}
+  }
+
+  /* ---------- layout ---------- */
+  .layout{display:grid;grid-template-columns:minmax(0,460px) 1fr;gap:16px;align-items:start}
+  @media (max-width:860px){.layout{grid-template-columns:1fr}}
+
+  /* ---------- chat ---------- */
+  .phone{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+  .chat-head{background:var(--green);color:#fff;display:flex;align-items:center;gap:11px;padding:12px 14px}
+  @media (prefers-color-scheme:dark){.chat-head{background:#1f2c34}}
+  .avatar{
+    width:42px;height:42px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;
+    background:var(--accent);color:#06351c;font-weight:800;font-size:1.05rem;
+  }
+  .chat-head .who{min-width:0}
+  .chat-head .who b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chat-head .who span{font-size:.8rem;color:#cde8e2;display:flex;align-items:center;gap:5px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block}
+  .chat-head .demo-pill{margin-left:auto;flex:none;background:rgba(255,255,255,.18);font-size:.7rem;font-weight:700;letter-spacing:.05em;padding:4px 9px;border-radius:999px}
+
+  .chat{
+    background:var(--chat-bg);
+    background-image:radial-gradient(rgba(0,0,0,.055) 1px,transparent 1px);
+    background-size:18px 18px;
+    height:430px;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px;
+  }
+  @media (max-width:640px){.chat{height:52vh;min-height:340px}}
+  .msg{max-width:86%;padding:9px 12px 7px;border-radius:10px;font-size:.93rem;box-shadow:0 1px 1px rgba(11,20,26,.13);white-space:pre-line;word-wrap:break-word}
+  .msg.bot{background:var(--bubble-in);align-self:flex-start;border-top-left-radius:2px}
+  .msg.user{background:var(--bubble-out);align-self:flex-end;border-top-right-radius:2px}
+  .msg .time{display:block;text-align:right;font-size:.68rem;color:var(--muted);margin-top:3px}
+  .msg .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+  .msg .actions button{
+    border:1px solid var(--accent-dark);background:transparent;color:var(--green2);
+    border-radius:999px;padding:8px 14px;font-weight:700;font-size:.86rem;min-height:40px;
+  }
+  .msg .actions button.primary{background:var(--accent);color:#06351c;border-color:var(--accent)}
+  .typing{align-self:flex-start;background:var(--bubble-in);border-radius:10px;border-top-left-radius:2px;padding:12px 14px;display:flex;gap:5px;box-shadow:0 1px 1px rgba(11,20,26,.13)}
+  .typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);opacity:.5;animation:blink 1s infinite}
+  .typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+  @keyframes blink{0%,100%{opacity:.25}50%{opacity:.9}}
+  @media (prefers-reduced-motion:reduce){.typing i{animation:none}html{scroll-behavior:auto}}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 12px 4px;background:var(--card)}
+  .chips button{
+    border:1.5px solid var(--green2);color:var(--green2);background:var(--chip);
+    border-radius:999px;padding:8px 14px;font-size:.88rem;font-weight:600;min-height:40px;
+  }
+  .chips button.lead-chip{background:var(--accent);border-color:var(--accent);color:#06351c}
+  .composer{display:flex;gap:8px;padding:10px 12px 14px;background:var(--card)}
+  .composer input{
+    flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--ink);
+    border-radius:999px;padding:11px 16px;min-height:46px;font-size:1rem;
+  }
+  .composer button{
+    flex:none;width:48px;height:48px;border:none;border-radius:50%;background:var(--accent);
+    color:#06351c;font-size:1.15rem;display:flex;align-items:center;justify-content:center;
+  }
+  .hint{padding:0 14px 12px;background:var(--card);color:var(--muted);font-size:.82rem;margin:0}
+
+  /* ---------- side panels ---------- */
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);margin-bottom:16px}
+  .panel h2{margin:0 0 4px;font-size:1.1rem}
+  .panel .sub{color:var(--muted);font-size:.9rem;margin:0 0 14px}
+  .owner-empty{border:1.5px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--muted);font-size:.92rem}
+  .notif{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .notif-head{background:var(--green);color:#fff;padding:11px 14px;display:flex;align-items:center;gap:9px;font-weight:700;font-size:.93rem}
+  @media (prefers-color-scheme:dark){.notif-head{background:#0b3d36}}
+  .notif-head .dot{background:var(--accent)}
+  .notif-head time{margin-left:auto;font-weight:400;font-size:.8rem;color:#cde8e2}
+  .notif-body{padding:14px;display:grid;gap:9px;font-size:.94rem}
+  .notif-body .row{display:flex;gap:10px}
+  .notif-body .k{flex:none;width:104px;color:var(--muted)}
+  .notif-body .v{font-weight:600;word-break:break-word}
+  .notif-actions{display:flex;gap:8px;padding:0 14px 14px;flex-wrap:wrap}
+  .notif-actions button{flex:1;border-radius:10px;border:1px solid var(--accent-dark);background:transparent;color:var(--green2);font-weight:700;padding:10px;min-width:130px}
+  .notif-actions button.primary{background:var(--accent);color:#06351c;border-color:var(--accent)}
+
+  form.lead{display:grid;gap:11px}
+  form.lead label{font-size:.88rem;font-weight:600;display:grid;gap:5px}
+  form.lead input,form.lead select{
+    border:1px solid var(--line);background:var(--bg);color:var(--ink);
+    border-radius:10px;padding:11px 13px;min-height:46px;font-size:1rem;width:100%;
+  }
+  form.lead .err{color:#c62828;font-size:.85rem;display:none;margin:0}
+  @media (prefers-color-scheme:dark){form.lead .err{color:#ff8a80}}
+  form.lead button[type="submit"]{
+    background:var(--accent);border:none;color:#06351c;font-weight:800;border-radius:12px;
+    padding:13px;font-size:1rem;min-height:50px;
+  }
+  .hidden{display:none !important}
+  .toast{
+    position:fixed;left:50%;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translateX(-50%) translateY(16px);background:#111b21;color:#fff;padding:12px 18px;
+    border-radius:12px;font-size:.9rem;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center;z-index:20;
+    box-shadow:var(--shadow);
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  footer{margin-top:20px;background:var(--warn-bg);color:var(--warn-ink);border-radius:14px;padding:14px 16px;font-size:.9rem}
+  footer b{display:block;margin-bottom:3px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="sample-tag">Sample demo</span>
+    <h1>Skin & Hair Clinic ki AI Enquiry Assistant — Sample Demo</h1>
+    <p>Idhi oka sample demo. Customers PRP/GFC prices, timings, appointment gurinchi Telugu leda English lo adigithe assistant ventane answer isthundhi. Kindha customer la questions tap chesi chudandi, owner ki enquiry ela vasthundho kuda chudandi.</p>
+    <p class="by">Built by Tej, Rajahmundry · <a href="https://tejraghuveer.dpdns.org" target="_blank" rel="noopener">tejraghuveer.dpdns.org</a></p>
+  </header>
+  <div class="steps" aria-label="How it works">
+    <div class="step"><div class="n">1</div><div><b>Customer asks</b><span>Prices, timings, location — anytime, even at night.</span></div></div>
+    <div class="step"><div class="n">2</div><div><b>Assistant answers instantly</b><span>Telugu + English, only from your business details.</span></div></div>
+    <div class="step"><div class="n">3</div><div><b>Owner gets the enquiry</b><span>Serious customer name + phone number, ready to call back.</span></div></div>
+  </div>
+  <div class="layout">
+    <section class="phone" aria-label="Demo chat">
+      <div class="chat-head">
+        <div class="avatar" id="biz-avatar" aria-hidden="true">S</div>
+        <div class="who"><b id="biz-name">Sample</b>
+          <span><i class="dot"></i><span id="biz-status">online · replies instantly</span></span></div>
+        <span class="demo-pill">DEMO</span>
+      </div>
+      <div class="chat" id="chat" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+      <form class="composer" id="composer">
+        <input id="input" type="text" autocomplete="off" enterkeyhint="send"
+               placeholder="Type a question… / Mee question type cheyyandi…" aria-label="Type your question">
+        <button type="submit" aria-label="Send">➤</button>
+      </form>
+      <p class="hint">Try asking something it should <b>not</b> know — it will say so honestly instead of making up an answer.</p>
+    </section>
+    <div>
+      <section class="panel" id="lead-panel">
+        <h2>Leave your details</h2>
+        <p class="sub">Interested? In the real setup, this is where the customer shares their name and number.</p>
+        <form class="lead" id="lead-form" novalidate>
+          <label>Your name<input id="lead-name" type="text" autocomplete="name" placeholder="e.g. Priya Sharma"></label>
+          <label>Phone / WhatsApp number<input id="lead-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="e.g. 98765 43210"></label>
+          <label>What do you need?<select id="lead-req"></select></label>
+          <p class="err" id="lead-err" role="alert"></p>
+          <button type="submit">Send enquiry →</button>
+        </form>
+      </section>
+      <section class="panel" aria-label="Owner view">
+        <h2>👀 Owner view</h2>
+        <p class="sub">This is what the business owner receives the moment a customer sends an enquiry.</p>
+        <div class="owner-empty" id="owner-empty">No enquiry yet.<br>Ask 2–3 questions in the chat, then send the form above — the owner's notification will appear here.</div>
+        <div class="notif hidden" id="owner-card">
+          <div class="notif-head"><i class="dot"></i> New enquiry received <time id="owner-time"></time></div>
+          <div class="notif-body">
+            <div class="row"><span class="k">Business</span><span class="v" id="owner-biz"></span></div>
+            <div class="row"><span class="k">Customer</span><span class="v" id="owner-name"></span></div>
+            <div class="row"><span class="k">Phone</span><span class="v" id="owner-phone"></span></div>
+            <div class="row"><span class="k">Requirement</span><span class="v" id="owner-req"></span></div>
+            <div class="row"><span class="k">Source</span><span class="v">Sample demo chat</span></div>
+          </div>
+          <div class="notif-actions">
+            <button type="button" class="primary" data-demo-btn>Call customer</button>
+            <button type="button" data-demo-btn>WhatsApp customer</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <footer>
+    <b>Honest note</b>
+    The business, prices, timings and address on this page are sample data for demo only — not a real business. In a real setup, the assistant is trained only on <i>your</i> prices, timings and services, and says “I don't know” instead of inventing answers. Nothing you type here is sent or stored anywhere.
+  </footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+"use strict";
+var BIZ = {"name": "Sample Skin & Hair Clinic", "avatar": "✨", "status": "online · replies instantly", "greet": {"en": "Namaste! Welcome to Sample Skin & Hair Clinic (demo). Ask me about treatments, PRP/GFC prices, timings, consultation or location — in English or Telugu.", "te": "Namaste andi! Sample Skin & Hair Clinic (demo) ki swagatham. Treatments, PRP/GFC prices, timings, consultation, location gurinchi adagandi — Telugu lo ayina, English lo ayina parledhu."}, "answers": {"fees": {"en": "Sample prices (demo prices):\n• PRP hair treatment — ₹2,999 / session\n• GFC treatment — ₹3,999 / session\n• HydraFacial — ₹1,499\n• Laser hair removal — from ₹999\n• Consultation — ₹300\n\nFinal price depends on your skin/hair condition. Share your number and the clinic will call you.", "te": "Sample prices andi (ivi demo prices matrame):\n• PRP hair treatment — ₹2,999 / session\n• GFC treatment — ₹3,999 / session\n• HydraFacial — ₹1,499\n• Laser hair removal — ₹999 nunchi\n• Consultation — ₹300\n\nMee number isthe, clinic nunchi call chesi full details cheptharu."}, "timings": {"en": "Sample clinic timings:\n• Monday to Saturday: 10 AM – 8 PM\n• Sunday: 10 AM – 2 PM\n\nAppointments are preferred, walk-ins are welcome.", "te": "Sample clinic timings andi:\n• Monday nunchi Saturday: 10 AM – 8 PM\n• Sunday: 10 AM – 2 PM\n\nAppointment teeskunte better andi, direct ga vachina parledhu."}, "location": {"en": "Sample location: Ground Floor, Sample Road, Rajahmundry (demo address).\n\nIn the real setup, this answer includes your exact address and a Google Maps link.", "te": "Sample location andi: Ground Floor, Sample Road, Rajahmundry (idhi demo address).\n\nReal setup lo mee exact address + Google Maps link kuda vasthundhi."}, "offerings": {"en": "Sample treatments:\n• PRP & GFC for hair fall\n• HydraFacial & skin glow\n• Laser hair removal\n• Acne & pigmentation care\n• Hair transplant consultation\n\nWhich treatment are you interested in?", "te": "Sample treatments andi:\n• Hair fall ki PRP & GFC\n• HydraFacial & skin glow\n• Laser hair removal\n• Acne & pigmentation care\n• Hair transplant consultation\n\nMeeku ye treatment kavali andi?"}, "consultation": {"en": "Sample consultation (demo): ₹300, first consultation free this month (sample offer). Share your name and number below and the clinic will call to confirm your appointment time.", "te": "Sample consultation andi (demo): ₹300, ee month first consultation free (sample offer). Kindha mee peru, number ivvandi, appointment time confirm cheyyadaniki clinic nunchi call chestharu."}, "offer": {"en": "Sample offer (demo): first consultation free this month. In the real setup, only offers you approve are shown here.", "te": "Sample offer andi (demo): ee month first consultation free. Real setup lo meeru approve chesina offers matrame chupisthundhi."}, "join": {"en": "Great! Share your name and phone number in the form below, and the clinic will call you to confirm your appointment. 👇", "te": "Super andi! Kindha form lo mee peru, phone number ivvandi, appointment confirm cheyyadaniki clinic nunchi call chestharu. 👇"}}, "unknown": {"en": "Sorry, I don't have that information — I only answer from the clinic's details, so I won't guess. Please call or WhatsApp the clinic directly:", "te": "Sorry andi, aa information naa deggara ledhu. Clinic details nunchi matrame answer chesthanu, guess cheyyanu. Direct ga call leda WhatsApp cheyyandi:"}, "chips": [{"label": "PRP price entha?", "q": "PRP price entha?"}, {"label": "What are clinic timings?", "q": "What are clinic timings?"}, {"label": "Appointment book cheyyali", "q": "Appointment book cheyyali"}, {"label": "Treatments emi unnayi?", "q": "Treatments emi unnayi?"}, {"label": "Home service undha?", "q": "Home service undha?"}], "requirements": ["PRP / GFC hair treatment", "HydraFacial", "Laser hair removal", "Acne / skin care", "Consultation", "Other — call me"]};
+var exchanges = 0, leadNudged = false, leadDone = false;
+var chatEl = document.getElementById("chat"), chipsEl = document.getElementById("chips"),
+    inputEl = document.getElementById("input"), toastEl = document.getElementById("toast"), toastTimer = null;
+function toast(msg){ toastEl.textContent = msg; toastEl.classList.add("show"); clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 3200); }
+function nowTime(){ var d=new Date(),h=d.getHours(),m=d.getMinutes(),ap=h>=12?"PM":"AM"; h=h%12||12;
+  return h+":"+(m<10?"0":"")+m+" "+ap; }
+function scrollChat(){ chatEl.scrollTop = chatEl.scrollHeight; }
+function addMsg(text, who, actions){
+  var div=document.createElement("div"); div.className="msg "+who;
+  div.appendChild(document.createTextNode(text));
+  if(actions && actions.length){ var row=document.createElement("div"); row.className="actions";
+    actions.forEach(function(a){ var b=document.createElement("button"); b.type="button"; b.textContent=a.label;
+      if(a.primary) b.className="primary"; b.addEventListener("click",a.onClick); row.appendChild(b); });
+    div.appendChild(row); }
+  var t=document.createElement("span"); t.className="time"; t.textContent=nowTime()+(who==="user"?" ✓✓":"");
+  div.appendChild(t); chatEl.appendChild(div); scrollChat(); return div;
+}
+function botReply(text, actions){
+  var typing=document.createElement("div"); typing.className="typing";
+  typing.setAttribute("aria-label","Assistant is typing"); typing.innerHTML="<i></i><i></i><i></i>";
+  chatEl.appendChild(typing); scrollChat();
+  setTimeout(function(){ typing.remove(); addMsg(text,"bot",actions); maybeNudgeLead(); },650);
+}
+var TEL_WORDS=["entha","enti","eppudu","ekkada","undha","undi","cheppandi","kavali","meeru","mee ","andi","emi ","em ","gurinchi","ledha","avuthundha","chestharu","ivvandi","namaste","cheyyali"];
+function detectLang(q){ var s=" "+q.toLowerCase()+" ";
+  for(var i=0;i<TEL_WORDS.length;i++) if(s.indexOf(TEL_WORDS[i])!==-1) return "te"; return "en"; }
+function has(s,words){ for(var i=0;i<words.length;i++) if(s.indexOf(words[i])!==-1) return true; return false; }
+function detectIntent(q){ var s=q.toLowerCase();
+  if(has(s,["home service","home ki","intiki"])) return "homeservice";
+  if(has(s,["demo class","demo"])) return "demo";
+  if(has(s,["consultation","doctor"])) return "consultation";
+  if(has(s,["package","silver","gold pack","bridal"])) return "packages";
+  if(has(s,["join","admission","appointment","book","enroll","register","kavali","call cheyyandi","call me"])) return "join";
+  if(has(s,["fee","fees","price","cost","charge","rate","entha","dabbu","amount","prp","gfc"])) return "fees";
+  if(has(s,["timing","time","open","close","eppudu","hours","sunday","holiday"])) return "timings";
+  if(has(s,["location","address","ekkada","where","map","direction","reach"])) return "location";
+  if(has(s,["course","treatment","service","subject","emi unnayi","em chestaru","available"])) return "offerings";
+  if(has(s,["offer","discount","free"])) return "offer";
+  if(has(s,["hi","hello","namaste","hey"])) return "greet";
+  return "unknown";
+}
+function ask(question){ var q=(question||"").trim(); if(!q) return;
+  addMsg(q,"user"); exchanges++;
+  var lang=detectLang(q), intent=detectIntent(q);
+  if(intent==="greet"){ botReply(BIZ.greet[lang]); }
+  else if(intent==="unknown" || !BIZ.answers[intent]){
+    botReply(BIZ.unknown[lang],[
+      {label:"📞 Call now",primary:true,onClick:function(){toast("Sample button — in the real setup this calls your business number.");}},
+      {label:"💬 WhatsApp",onClick:function(){toast("Sample button — in the real setup this opens your WhatsApp chat.");}},
+      {label:"Leave my details",onClick:goToLeadForm}]);
+  } else if(intent==="join"){
+    botReply(BIZ.answers.join[lang],[{label:"📋 Fill the form",primary:true,onClick:goToLeadForm}]);
+  } else { botReply(BIZ.answers[intent][lang]); }
+}
+function maybeNudgeLead(){ if(leadDone||leadNudged||exchanges<2) return; leadNudged=true;
+  setTimeout(function(){ addMsg("Meeku interest unte, mee peru + number ivvandi — owner ki ventane enquiry vasthundhi. / Interested? Leave your name and number and the owner gets your enquiry instantly.","bot",
+    [{label:"📋 Leave my details",primary:true,onClick:goToLeadForm}]); },500); }
+function goToLeadForm(){ var p=document.getElementById("lead-panel");
+  p.scrollIntoView({behavior:"smooth",block:"center"});
+  setTimeout(function(){ document.getElementById("lead-name").focus({preventScroll:true}); },450); }
+function renderChips(){ chipsEl.innerHTML="";
+  BIZ.chips.forEach(function(c){ var b=document.createElement("button"); b.type="button"; b.textContent=c.label;
+    b.addEventListener("click",function(){ ask(c.q); }); chipsEl.appendChild(b); });
+  var lead=document.createElement("button"); lead.type="button"; lead.className="lead-chip";
+  lead.textContent="📋 Leave my details"; lead.addEventListener("click",goToLeadForm); chipsEl.appendChild(lead); }
+function renderRequirements(){ var sel=document.getElementById("lead-req"); sel.innerHTML="";
+  BIZ.requirements.forEach(function(r){ var o=document.createElement("option"); o.value=r; o.textContent=r; sel.appendChild(o); }); }
+document.getElementById("composer").addEventListener("submit",function(e){ e.preventDefault();
+  var v=inputEl.value; inputEl.value=""; ask(v); });
+document.getElementById("lead-form").addEventListener("submit",function(e){ e.preventDefault();
+  var name=document.getElementById("lead-name").value.trim();
+  var digits=document.getElementById("lead-phone").value.trim().replace(/\D/g,"").replace(/^91(?=\d{10}$)/,"");
+  var req=document.getElementById("lead-req").value, err=document.getElementById("lead-err");
+  if(name.length<2){ err.textContent="Please enter your name. / Mee peru enter cheyyandi."; err.style.display="block";
+    document.getElementById("lead-name").focus(); return; }
+  if(!/^[6-9]\d{9}$/.test(digits)){ err.textContent="Please enter a valid 10-digit mobile number. / Correct 10-digit mobile number ivvandi.";
+    err.style.display="block"; document.getElementById("lead-phone").focus(); return; }
+  err.style.display="none"; leadDone=true;
+  document.getElementById("owner-biz").textContent=BIZ.name+" (sample)";
+  document.getElementById("owner-name").textContent=name;
+  document.getElementById("owner-phone").textContent="+91 "+digits.slice(0,5)+" "+digits.slice(5);
+  document.getElementById("owner-req").textContent=req;
+  document.getElementById("owner-time").textContent="Today, "+nowTime();
+  document.getElementById("owner-empty").classList.add("hidden");
+  var card=document.getElementById("owner-card"); card.classList.remove("hidden");
+  addMsg("Dhanyavadalu, "+name+" andi! Mee enquiry owner ki pampesanu. Twaralo call chestharu. 🙏\n\nThank you! Your enquiry has been sent to the owner — see the Owner view panel. In the real setup, this also arrives as an email/WhatsApp notification.","bot");
+  toast("Enquiry sent — check the Owner view 👀");
+  setTimeout(function(){ card.scrollIntoView({behavior:"smooth",block:"center"}); },350);
+});
+document.querySelectorAll("[data-demo-btn]").forEach(function(b){
+  b.addEventListener("click",function(){ toast("Sample button — in the real setup this contacts the customer directly."); }); });
+document.getElementById("biz-name").textContent=BIZ.name;
+document.getElementById("biz-avatar").textContent=BIZ.avatar;
+document.getElementById("biz-status").textContent=BIZ.status;
+renderChips(); renderRequirements();
+botReply(BIZ.greet.te+"\n\n"+BIZ.greet.en);
+</script>
+</body>
+</html>
