@@ -4,587 +4,1167 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="Motipalli Tej Raghuveer — AI Product Engineer building AI products on a Python and full-stack foundation. StudyLens RAG, SpeakPrep voice agent, RestroOS SaaS. Open to remote internships, 20 hrs/week.">
+<meta name="theme-color" content="#0b0c0e">
+<meta name="description" content="Motipalli Tej Raghuveer — AI Product Engineer building on a Python and full-stack foundation. StudyLens RAG, SpeakPrep voice agent, Hakku citizen-rights agent, RestroOS SaaS. B.Tech Data Science, Godavari Global University (GGU), graduating 2028. Open to remote internships, 20 hrs/week.">
 <meta name="author" content="Motipalli Tej Raghuveer">
 <link rel="canonical" href="https://tejraghuveer.dpdns.org/">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tej Raghuveer">
-<meta property="og:title" content="Tej Raghuveer — AI Product Engineer">
-<meta property="og:description" content="AI products on a real software foundation: a RAG study assistant that cites its sources, a voice interview agent, a multi-tenant SaaS backend. Open to remote internships.">
+<meta property="og:title" content="Tej Raghuveer — AI Product Engineer | Python, FastAPI, React, RAG">
+<meta property="og:description" content="AI Product Engineer portfolio of Motipalli Tej Raghuveer — B.Tech Data Science at Godavari Global University (GGU), graduating 2028. Open to remote internships, 20 hrs/week, start immediately.">
 <meta property="og:url" content="https://tejraghuveer.dpdns.org/">
 <meta property="og:image" content="https://tejraghuveer.dpdns.org/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Tej Raghuveer — AI Product Engineer">
-<meta name="twitter:description" content="AI products on a Python + full-stack foundation. Open to remote internships, 20 hrs/week.">
+<meta name="twitter:title" content="Tej Raghuveer — AI Product Engineer | Python, FastAPI, React, RAG">
+<meta name="twitter:description" content="B.Tech Data Science, Godavari Global University (GGU), graduating 2028. Open to remote internships, 20 hrs/week.">
 <meta name="twitter:image" content="https://tejraghuveer.dpdns.org/assets/og-image.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Motipalli Tej Raghuveer","jobTitle":"AI Product Engineer","url":"https://tejraghuveer.dpdns.org/","email":"mailto:tejmotipalli@gmail.com","image":"https://tejraghuveer.dpdns.org/assets/profile.jpg","address":{"@type":"PostalAddress","addressLocality":"Rajahmundry","addressRegion":"Andhra Pradesh","addressCountry":"IN"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Godavari Global University"},"sameAs":["https://github.com/tejraghuveer","https://www.linkedin.com/in/tej-motipalli-415027391"],"knowsAbout":["Python","FastAPI","React","TypeScript","Retrieval-Augmented Generation","Generative AI","PostgreSQL"]}
+{"@context":"https://schema.org","@type":"Person","name":"Motipalli Tej Raghuveer","jobTitle":"AI Product Engineer","url":"https://tejraghuveer.dpdns.org/","email":"mailto:tejmotipalli@gmail.com","image":"https://tejraghuveer.dpdns.org/assets/profile.jpg","address":{"@type":"PostalAddress","addressLocality":"Rajahmundry","addressRegion":"Andhra Pradesh","addressCountry":"IN"},"affiliation":{"@type":"CollegeOrUniversity","name":"Godavari Global University"},"sameAs":["https://github.com/tejraghuveer","https://www.linkedin.com/in/tej-motipalli-415027391"],"knowsAbout":["Python","JavaScript","TypeScript","SQL","FastAPI","React","REST APIs","RAG","Embeddings","Chroma","PyMuPDF","PostgreSQL","SQLite","SQLAlchemy","Git","GitHub Actions","Docker","pytest","Vitest","Sarvam voice APIs","Produck MCP"]}
 </script>
-<title>Tej Raghuveer — AI Product Engineer</title>
+<title>Tej Raghuveer — AI Product Engineer | Python, FastAPI, React, RAG</title>
+<link rel="preload" as="image" href="assets/showcase/hero-sculpture.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="assets/profile.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d0e0c;--surface:#141613;--surface-2:#191b17;--line:#2a2d26;--line-soft:#1e201c;--text:#f2f3ee;--muted:#b3b8aa;--faint:#9aa091;--accent:#e8b84b;--accent-ink:#1c1503;--accent-dim:rgba(232,184,75,.12);--good:#7fc97f;--bad:#e08a7a;--radius:16px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:"Inter",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
-::selection{background:var(--accent);color:var(--accent-ink)}a{color:inherit}
+:root{
+  --bg:#0b0c0e;
+  --surface:#121417;
+  --surface-2:#181b1f;
+  --surface-3:#1f2329;
+  --line:#282d35;
+  --line-soft:#1e2228;
+  --text:#f3f2ed;
+  --muted:#adb3bc;
+  --faint:#8a929e;
+  --accent:#e8b84b;
+  --accent-ink:#181202;
+  --good:#7fd18b;
+  --bad:#e28a7b;
+  --radius:12px;
+  --max:1240px;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--text);scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Inter",system-ui,-apple-system,Segoe UI,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;width:100%}
+::selection{background:var(--accent);color:var(--accent-ink)}
+a{color:inherit}
+button,summary,a{cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
-.skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:var(--accent-ink);padding:10px 18px;border-radius:0 0 12px 0;font-weight:700;z-index:100}
+.skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:var(--accent-ink);padding:10px 18px;font-weight:700;z-index:300;text-decoration:none;border-radius:0 0 10px 0}
 .skip:focus{left:0}
-#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:60}
-.layout{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:0 48px;display:grid;grid-template-columns:minmax(340px,5fr) 7fr;gap:64px}
-@media(max-width:1100px){.layout{gap:44px;padding:0 36px}}
-.rail{position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:60px 0 34px;overflow-y:auto;scrollbar-width:none}
-.rail::-webkit-scrollbar{display:none}
-.rail-top{display:flex;align-items:center;gap:16px;margin-bottom:26px;flex-wrap:wrap}
-.photo{width:76px;height:76px;border-radius:50%;flex:none;object-fit:cover;object-position:center 22%;border:2px solid rgba(232,184,75,.5);box-shadow:0 10px 24px rgba(0,0,0,.4);background:var(--surface)}
-.avail{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(127,201,127,.35);background:rgba(127,201,127,.07);color:#c4e6c4;border-radius:999px;padding:6px 13px 6px 11px;font-size:12.5px;font-weight:500;line-height:1.35}
-.avail i{width:8px;height:8px;border-radius:50%;background:var(--good);flex:none}
-.rail h1{margin:0;font-size:clamp(44px,4.8vw,62px);font-weight:700;line-height:1.02;letter-spacing:-.032em;text-wrap:balance}
-.rail .role{margin:16px 0 0;font-size:20px;font-weight:600;color:var(--accent);letter-spacing:-.01em;display:flex;align-items:center;gap:14px}.rail .role::after{content:"";height:1px;width:56px;background:rgba(232,184,75,.55)}
-.rail .intro{margin:16px 0 0;color:var(--muted);font-size:16px;max-width:27em}
-.rail .intro strong{color:var(--text);font-weight:600}
-.rail .meta{margin:18px 0 0;font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--faint);letter-spacing:.02em;line-height:1.8}
-.rail-nav{margin-top:34px;display:grid;gap:2px}
-.rail-nav a{display:flex;align-items:center;gap:14px;text-decoration:none;padding:7px 0;color:var(--faint);font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;transition:color .2s}
-.rail-nav a .num{font-size:11px;transition:color .2s}
-.rail-nav a .bar{width:32px;height:1px;background:var(--faint);flex:none;transition:width .25s,background .25s}
-.rail-nav a:hover,.rail-nav a.active{color:var(--text)}
-.rail-nav a:hover .bar{width:56px;background:var(--text)}
-.rail-nav a.active .num{color:var(--accent)}
-.rail-nav a.active .bar{width:64px;background:var(--accent)}
-.rail-actions{margin-top:auto;padding-top:28px}
-.btns{display:flex;flex-wrap:wrap;gap:10px}
-a,button,summary{cursor:pointer}.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:14.5px;padding:12px 20px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);min-height:46px;cursor:pointer;font-family:inherit;transition:border-color .15s,background .15s,transform .15s,filter .15s}
-.btn:hover{border-color:var(--faint);transform:translateY(-1px)}
-.btn:active{transform:translateY(0)}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:200;pointer-events:none}
+
+/* Topbar */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:100;background:transparent;border-bottom:1px solid transparent;transition:background .2s,border-color .2s}
+.topbar.scrolled{background:rgba(11,12,14,.94);border-bottom-color:var(--line-soft)}
+.topbar-in{max-width:var(--max);margin:0 auto;padding:16px 32px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.wordmark{font-weight:700;font-size:20px;letter-spacing:-.04em;text-decoration:none;display:inline-flex;align-items:center;gap:1px}
+.wordmark span{color:var(--accent)}
+.top-nav{display:flex;align-items:center;gap:24px}
+.top-nav a{text-decoration:none;font-size:13.5px;color:var(--muted);font-weight:500;transition:color .15s}
+.top-nav a:hover,.top-nav a.active{color:var(--text)}
+.top-nav a.nav-cta,.nav-cta{display:inline-flex;align-items:center;justify-content:center;padding:8px 16px;border-radius:10px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-size:13px;font-weight:600;min-height:38px;transition:filter .15s}
+.top-nav a.nav-cta:hover,.nav-cta:hover{color:var(--accent-ink);filter:brightness(1.06)}
+.burger{display:none;appearance:none;background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:8px 14px;font:600 13px "Inter",sans-serif;min-height:40px}
+
+/* Editorial Hero (Matte black + sculptural art + real portrait + availability) */
+.hero{position:relative;min-height:min(88dvh,800px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:104px 24px 48px;overflow:hidden;background:var(--bg)}
+.hero-art-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:0;overflow:hidden}
+.hero-art{width:min(1040px,100%);height:auto;max-height:760px;object-fit:contain;opacity:.42;mix-blend-mode:lighten;filter:grayscale(1) contrast(1.12) brightness(.82);-webkit-mask-image:radial-gradient(ellipse 56% 58% at 50% 50%,#000 35%,transparent 92%);mask-image:radial-gradient(ellipse 56% 58% at 50% 50%,#000 35%,transparent 92%)}
+.hero-vignette{position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(to bottom,rgba(11,12,14,.52) 0%,rgba(11,12,14,.18) 38%,rgba(11,12,14,.62) 78%,var(--bg) 100%)}
+.hero-content{position:relative;z-index:2;max-width:860px;width:100%;margin:0 auto;min-width:0}
+.hero-identity{display:inline-flex;align-items:center;gap:12px;margin-bottom:20px;padding:6px 14px 6px 6px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.hero-avatar{width:40px;height:40px;border-radius:9px;object-fit:cover;object-position:center 20%;border:1px solid var(--line);display:block;flex:none}
+.hero-avail{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--text);text-align:left;line-height:1.3}
+.hero-avail i{width:7px;height:7px;border-radius:50%;background:var(--good);flex:none}
+.hero h1{margin:0;font-size:clamp(46px,8.5vw,108px);font-weight:600;line-height:.96;letter-spacing:-.042em;color:#ffffff;text-wrap:balance}
+.hero-role{margin:16px 0 0;font-size:clamp(15.5px,1.6vw,19px);font-weight:500;color:var(--accent);letter-spacing:-.01em}
+.hero-sub{margin:14px auto 0;max-width:38em;font-size:clamp(15px,1.4vw,17.5px);color:var(--muted);font-weight:400}
+.hero-sub strong{color:var(--text);font-weight:600}
+.hero-actions{margin-top:28px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;border-radius:10px;font:600 14px "Inter",sans-serif;text-decoration:none;border:1px solid var(--line);background:var(--surface);color:var(--text);min-height:44px;transition:border-color .15s,background .15s}
+.btn:hover{border-color:var(--faint);background:var(--surface-2)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.btn.primary:hover{filter:brightness(1.07)}
-.btn svg{width:16px;height:16px;flex:none}
-.socials{display:flex;gap:6px;margin-top:14px}
-.socials a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;color:var(--muted);transition:color .15s,background .15s,transform .15s}
-.socials a:hover{color:var(--accent);background:var(--surface);transform:translateY(-1px)}
-.socials svg{width:21px;height:21px}
-main{padding:84px 0 0;min-width:0}
-section{padding:0 0 96px;scroll-margin-top:40px}
-.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:28px}
-.sec-head .num{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--accent)}
-.sec-head h2{margin:0;font-size:28px;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
-.sec-head .rule{flex:1;height:1px;background:var(--line-soft);align-self:center}
-.sec-sub{color:var(--muted);margin:-12px 0 30px;max-width:38em}
-.reveal{transform:translateY(14px);transition:transform .6s cubic-bezier(.22,.8,.3,1)}
-.reveal.in{transform:none}
-.about p{color:var(--muted);margin:0 0 16px;font-size:16.5px;max-width:40em}
-.about p strong{color:var(--text);font-weight:600}
-.about p a{color:var(--text);text-decoration-color:var(--accent);text-underline-offset:3px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:32px}
-.stat{border:1px solid var(--line-soft);border-radius:var(--radius);background:var(--surface);padding:20px 22px;transition:border-color .2s}.stat:hover{border-color:rgba(232,184,75,.35)}
-.stat b{font-size:32px;font-weight:700;letter-spacing:-.02em;display:block;line-height:1;font-variant-numeric:tabular-nums}
-.stat b em{font-style:normal;color:var(--accent)}
-.stat span{color:var(--muted);font-size:13.5px;display:block;margin-top:8px;line-height:1.5}
-.roles{margin-top:14px;border:1px solid rgba(232,184,75,.32);border-radius:var(--radius);padding:24px 26px;background:var(--surface-2)}
-.roles h3{margin:0 0 6px;font-size:18px;letter-spacing:-.01em}
-.roles p{color:var(--muted);margin:0 0 16px;font-size:15px;max-width:38em}
-.roles .avail-line{margin:16px 0 0;color:#c4e6c4;font-weight:600;font-size:14.5px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:999px;padding:5px 12px;line-height:1.5}
-.chip.plain{color:var(--text);background:transparent;border:1px solid rgba(232,184,75,.35);font-family:"Inter",sans-serif;font-size:13px;font-weight:500;padding:6px 14px}
-.bento{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.card{border:1px solid var(--line-soft);border-radius:20px;background:var(--surface);padding:28px;display:flex;flex-direction:column;transition:border-color .2s,transform .2s,box-shadow .2s}
-.card:hover,.card:focus-within{border-color:rgba(232,184,75,.4);transform:translateY(-2px);box-shadow:0 16px 36px rgba(0,0,0,.32)}
-.card.wide{grid-column:1/-1}
-.card-top{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
-.card .kind{font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--faint)}
-.card .kind b{color:var(--accent)}
-.status{font-family:"JetBrains Mono",monospace;font-size:11px;color:#c4e6c4;border:1px solid rgba(127,201,127,.35);border-radius:999px;padding:3px 10px}
-.status.proto{color:var(--accent);border-color:rgba(232,184,75,.4)}
-.card-links{display:flex;gap:4px;flex:none;margin-left:auto}
-.card-links a{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:40px;height:40px;padding:0 10px;border-radius:10px;color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;transition:color .15s,background .15s}
-.card-links a:hover{color:var(--accent);background:var(--bg)}
-.card-links svg{width:19px;height:19px}
-.card h3{margin:0;font-size:24px;font-weight:700;letter-spacing:-.02em}
-.card.wide h3{font-size:30px}
-.card h3 a{text-decoration:none}.card h3 a:hover{color:var(--accent)}
-.card .tagline{margin:6px 0 0;color:var(--text);font-weight:500;font-size:15.5px}
-.card .desc{margin:12px 0 0;color:var(--muted);font-size:15px}
-.card .desc strong{color:var(--text);font-weight:600}
-.card .proof{margin:16px 0 0;padding-top:16px;border-top:1px dashed var(--line);color:var(--muted);font-size:14.5px}
-.card .proof strong{color:var(--accent);font-weight:700}
-.card .chips{margin-top:auto;padding-top:20px}
-.card.small h3{font-size:19px}.card.small .desc{font-size:14.5px}
-.shot{margin-top:20px;border:1px solid var(--line-soft);border-radius:14px;overflow:hidden;background:rgba(0,0,0,.25)}
-.shot img{display:block;width:100%;height:auto;transition:transform .45s cubic-bezier(.22,.8,.3,1)}.card:hover .shot img{transform:scale(1.015)}
-.shot figcaption{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);padding:10px 16px}
-.arch{margin-top:20px;border:1px solid var(--line-soft);border-radius:14px;background:rgba(0,0,0,.25);padding:16px 18px}
-.arch .arch-label{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);display:block;margin-bottom:12px}
-.arch-flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:"JetBrains Mono",monospace;font-size:12px}
-.arch-flow .node{border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:7px 11px;color:var(--text)}
-.arch-flow .node.hot{border-color:rgba(232,184,75,.55);color:var(--accent)}
-.arch-flow .arr{color:var(--faint)}
-details.case{margin-top:18px;border-top:1px solid var(--line-soft)}
-details.case summary{transition:color .15s;cursor:pointer;list-style:none;padding:14px 2px 4px;font-weight:600;font-size:14.5px;color:var(--accent);display:flex;align-items:center;gap:8px;min-height:44px}
-details.case summary::-webkit-details-marker{display:none}
-details.case summary .chev{transition:transform .25s;font-size:12px}
-details.case[open] summary .chev{transform:rotate(90deg)}
-details.case summary:hover{color:#f5d078}.case-body{padding:6px 2px 4px;display:grid;gap:12px}
-.case-body h4{margin:0;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);font-weight:600}
-.case-body p{margin:3px 0 0;color:var(--muted);font-size:14.5px}
-.case-body p strong{color:var(--text)}
-.demo{margin-top:24px;border:1px solid var(--line);border-radius:16px;background:var(--bg);padding:20px}
-.demo-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.demo-head b{font-size:15px}.demo-head span{color:var(--faint);font-size:13px}
-.demo-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:16px;background:var(--surface);border:1px solid var(--line-soft);padding:5px;border-radius:12px}
-.demo-tabs button{appearance:none;border:0;cursor:pointer;background:transparent;color:var(--muted);font:600 14px "Inter",sans-serif;padding:10px 8px;border-radius:8px;min-height:42px;transition:background .15s,color .15s}
-.demo-tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
-.chat{margin-top:14px;display:grid;gap:10px;min-height:150px;align-content:start}
-.bubble{border-radius:14px;padding:12px 15px;font-size:14.5px;line-height:1.55}
-.bubble.q{background:var(--surface-2);border:1px solid var(--line-soft);justify-self:end;max-width:92%}
-.bubble.a{background:rgba(127,201,127,.06);border:1px solid rgba(127,201,127,.25)}
-.bubble.a.refuse{background:rgba(224,138,122,.06);border-color:rgba(224,138,122,.3)}
-.bubble .cite{display:block;margin-top:8px;font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--good)}
-.bubble .cite.warn{color:var(--bad)}
-.demo-foot{margin:14px 0 0;color:var(--faint);font-size:13px}
-.demo-foot a{color:var(--accent);text-underline-offset:3px}
-.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.skill-card{border:1px solid var(--line-soft);border-radius:20px;background:var(--surface);padding:24px 26px;transition:border-color .2s,transform .2s}
-.skill-card:hover{border-color:rgba(232,184,75,.35);transform:translateY(-2px)}
-.skill-card h3{margin:0;font-size:17px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
-.skill-card h3 svg{width:20px;height:20px;color:var(--accent);flex:none}
-.skill-card .from{display:block;margin-top:5px;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
-.skill-card .chips{margin-top:16px}
-.skill-card .chip{font-size:12.5px;padding:6px 13px}
-.skill-note{color:var(--faint);font-size:14.5px;margin:20px 0 0;max-width:40em}
-.timeline{position:relative;margin-left:8px;padding-left:30px;border-left:1px solid var(--line)}
-.tl-item{position:relative;padding:0 0 30px}
-.tl-item:last-child{padding-bottom:4px}
-.tl-item::before{content:"";position:absolute;left:-37px;top:7px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
-.tl-item .when{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
-.tl-item h3{margin:5px 0 4px;font-size:18px;letter-spacing:-.01em}
-.tl-item p{margin:0;color:var(--muted);font-size:15px;max-width:38em}
-.tl-item p strong{color:var(--text)}
-.contact .big{margin:0 0 14px;font-size:clamp(36px,4.2vw,52px);font-weight:700;letter-spacing:-.03em;line-height:1.06;text-wrap:balance}
-.contact .big .hl{color:var(--accent)}
-.contact p{color:var(--muted);max-width:36em;margin:0 0 26px;font-size:16.5px}
-.copy-note{color:#c4e6c4;font-weight:600;font-size:14.5px;min-height:1.6em;margin-top:14px}
-.next-link{display:inline-flex;align-items:center;gap:8px;margin-top:28px;font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);text-decoration:none;min-height:44px;transition:color .15s}.next-link:hover{color:var(--accent)}.next-link .arr{transition:transform .2s}.next-link:hover .arr{transform:translateY(2px)}
-footer{border-top:1px solid var(--line-soft);padding:28px 0 44px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;color:var(--faint);font-size:14px}
-.foot-links{display:flex;gap:20px;flex-wrap:wrap}
-.foot-links a{text-decoration:none}.foot-links a:hover{color:var(--accent)}
-/* Menu */
-.menu-btn{position:fixed;top:18px;right:18px;z-index:80;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 18px;border-radius:999px;border:1px solid rgba(232,184,75,.45);background:rgba(20,22,19,.82);backdrop-filter:blur(12px);color:var(--text);font:600 13px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;box-shadow:0 12px 32px rgba(0,0,0,.4);transition:border-color .15s,background .15s,transform .15s}
-.menu-btn:hover{border-color:var(--accent);transform:translateY(-1px)}
-.menu-btn .bars{display:grid;gap:4px}
-.menu-btn .bars i{display:block;width:18px;height:2px;background:var(--accent);border-radius:2px;transition:transform .25s,opacity .25s}
-.menu-btn[aria-expanded="true"] .bars i:nth-child(1){transform:translateY(6px) rotate(45deg)}
-.menu-btn[aria-expanded="true"] .bars i:nth-child(2){opacity:0}
-.menu-btn[aria-expanded="true"] .bars i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
-.menu-backdrop{position:fixed;inset:0;z-index:70;background:rgba(5,6,5,.62);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s}
-.menu-backdrop.open{opacity:1;pointer-events:auto}
-.menu-panel{visibility:hidden;position:fixed;top:0;right:0;z-index:75;height:100dvh;width:min(380px,88vw);background:var(--surface-2);border-left:1px solid rgba(232,184,75,.3);box-shadow:-30px 0 70px rgba(0,0,0,.5);transform:translateX(105%);transition:transform .38s cubic-bezier(.22,.8,.3,1),visibility 0s linear .38s;display:flex;flex-direction:column;padding:96px 34px 34px;overflow-y:auto}
-.menu-panel.open{transform:none;visibility:visible;transition:transform .38s cubic-bezier(.22,.8,.3,1)}
-.menu-panel .menu-title{font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin:0 0 18px}
-.menu-list{display:grid;gap:4px}
-.menu-list a{display:flex;align-items:center;gap:16px;text-decoration:none;padding:15px 14px;min-height:56px;border-radius:14px;color:var(--muted);font-size:21px;font-weight:700;letter-spacing:-.015em;transition:color .15s,background .15s,transform .15s}
-.menu-list a .num{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:600;color:var(--faint);transition:color .15s}
-.menu-list a .arr{margin-left:auto;color:var(--faint);font-size:16px;opacity:0;transform:translateX(-4px);transition:opacity .15s,transform .15s,color .15s}
-.menu-list a:hover,.menu-list a:focus-visible{color:var(--text);background:rgba(232,184,75,.07);transform:translateX(3px)}
-.menu-list a:hover .arr,.menu-list a:focus-visible .arr{opacity:1;transform:none;color:var(--accent)}
-.menu-list a.active{color:var(--text);background:rgba(232,184,75,.1)}
-.menu-list a.active .num{color:var(--accent)}
-.menu-list a.active .arr{opacity:1;transform:none;color:var(--accent)}
-.menu-foot{margin-top:auto;padding-top:28px;border-top:1px solid var(--line-soft);color:var(--faint);font-size:13.5px;line-height:1.7}
-.menu-foot a{color:var(--accent);text-decoration:none;font-weight:600}
-html.menu-open{overflow:hidden}
-@media(max-width:640px){.menu-btn{top:14px;right:14px;padding:11px 16px}.menu-panel{padding:88px 24px 28px}.menu-list a{font-size:19px}}
-@media(max-height:820px) and (min-width:1024px){.rail{padding:40px 0 24px}.photo{width:58px;height:58px}.rail h1{font-size:42px}.rail-nav{margin-top:22px}.rail-actions{padding-top:18px}}
-@media(max-width:1023px){.layout{grid-template-columns:1fr;gap:0;padding:0 28px}.rail{position:static;height:auto;padding:52px 0 8px;overflow:visible}.rail-nav{display:none}.rail-actions{margin-top:30px;padding-top:0}main{padding-top:56px}section{padding-bottom:76px;scroll-margin-top:16px}.sec-head{position:sticky;top:0;z-index:20;margin:0 -28px 26px;padding:16px 28px;background:rgba(13,14,12,.85);backdrop-filter:blur(12px)}}
-@media(max-width:640px){.layout{padding:0 20px}.rail{padding-top:38px}.photo{width:64px;height:64px}.rail h1{font-size:38px}.rail .role{font-size:17px}.sec-head{margin:0 -20px 24px;padding:14px 20px}.bento,.skills-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.card,.skill-card{padding:24px 22px}.card.wide h3{font-size:26px}.demo{padding:16px}.btns .btn{flex:1 1 auto;justify-content:center}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{transform:none;transition:none}.card:hover,.btn:hover,.skill-card:hover,.socials a:hover,.card:hover .shot img{transform:none}details.case summary .chev{transition:none}.menu-panel,.menu-backdrop,.menu-btn .bars i{transition:none}.menu-list a:hover{transform:none}}
+.btn.primary:hover{filter:brightness(1.06);background:var(--accent)}
+
+/* Spatial Stage Cards */
+.stage-wrap{max-width:var(--max);margin:0 auto;padding:8px 32px 96px}
+.stage{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:18px;align-items:stretch}
+.stage-card{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--surface);text-decoration:none;display:flex;flex-direction:column;transition:border-color .2s,transform .2s;cursor:pointer;padding:0;text-align:left;width:100%;font-family:inherit;color:inherit}
+.stage-card.center{border-color:rgba(232,184,75,.45)}
+.stage-card:hover,.stage-card:focus-visible{border-color:var(--accent);transform:translateY(-2px)}
+.stage-media{position:relative;background:var(--surface-2);aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line-soft)}
+.stage-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;filter:brightness(.92) contrast(1.02)}
+.stage-media.art{display:flex;align-items:center;justify-content:center;padding:18px;background:var(--surface-2)}
+.stage-cap{padding:14px 16px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;background:var(--surface)}
+.stage-cap small{display:block;font-size:12px;font-weight:500;color:var(--accent);margin-bottom:2px}
+.stage-cap b{font-size:15.5px;font-weight:600;color:var(--text);letter-spacing:-.01em}
+.stage-cap span{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--muted);white-space:nowrap}
+
+/* Shared Section Rhythm */
+.section{max-width:var(--max);margin:0 auto;padding:0 32px 96px;scroll-margin-top:84px}
+.sec-top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid var(--line-soft);margin-bottom:32px}
+.sec-kicker{display:block;font-size:13.5px;font-weight:500;color:var(--accent);margin-bottom:6px}
+.sec-kicker .mono{font-family:"JetBrains Mono",monospace;font-size:12px;margin-right:6px}
+.sec-title{margin:0;font-size:clamp(30px,4.2vw,48px);font-weight:600;letter-spacing:-.03em;line-height:1.08;text-wrap:balance}
+.sec-title em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--text)}
+.sec-lead{margin:0;max-width:34em;color:var(--muted);font-size:15px}
+
+/* Filter Bar */
+.filter-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:24px}
+.filter-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.filter-btn{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--muted);font:500 13.5px "Inter",sans-serif;padding:8px 14px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center;gap:6px;transition:border-color .15s,background .15s,color .15s}
+.filter-btn:hover{border-color:var(--faint);color:var(--text)}
+.filter-btn[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.filter-btn .cnt{font-family:"JetBrains Mono",monospace;font-size:11.5px;opacity:.78}
+.filter-count{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--faint)}
+
+/* Project Grid */
+.poster-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.poster{position:relative;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line-soft);overflow:hidden;display:flex;flex-direction:column;min-width:0;transition:border-color .2s}
+.poster:hover{border-color:rgba(232,184,75,.48)}
+.poster.span2{grid-column:1/-1;display:grid;grid-template-columns:1.15fr 1fr;align-items:stretch}
+.poster[hidden]{display:none}
+.poster-media{position:relative;background:var(--surface-2);overflow:hidden;min-height:220px;border-bottom:1px solid var(--line-soft)}
+.poster.span2 .poster-media{min-height:320px;border-bottom:0;border-right:1px solid var(--line-soft)}
+.poster-media.bezel{padding:44px 14px 0;background:var(--surface-2);display:flex;align-items:flex-end}
+.poster-media.bezel img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;border-radius:8px 8px 0 0;border:1px solid var(--line);border-bottom:0}
+.poster-media.diagram{min-height:152px;padding:44px 18px 20px;display:flex;align-items:center;justify-content:center;background:var(--surface-2)}
+.diag-flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--text)}
+.diag-node{padding:5px 10px;border-radius:8px;background:var(--surface);border:1px solid var(--line);white-space:nowrap}
+.diag-node.hot{border-color:rgba(232,184,75,.55);color:var(--accent);background:var(--surface-3)}
+.diag-arr{color:var(--faint)}
+.poster-badge{position:absolute;top:12px;left:14px;z-index:2;font-family:"JetBrains Mono",monospace;font-size:10.5px;padding:3px 9px;border-radius:8px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.poster-badge.live{color:var(--good);border-color:rgba(127,209,139,.38)}
+.poster-badge.amber{color:var(--accent);border-color:rgba(232,184,75,.4)}
+.poster-body{padding:24px 26px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.poster-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--faint)}
+.poster-meta .num{font-family:"JetBrains Mono",monospace;color:var(--accent);font-weight:500;margin-right:4px}
+.poster h3{margin:0;font-size:clamp(21px,2.2vw,26px);font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.poster h3 a{text-decoration:none}
+.poster h3 a:hover{color:var(--accent)}
+.poster p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.6}
+.poster p strong{color:var(--text);font-weight:600}
+.poster-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tag{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:3px 9px;background:var(--bg)}
+.poster-actions{margin-top:auto;padding-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line-soft)}
+.link-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.text-link{font-size:13.5px;font-weight:600;color:var(--accent);text-decoration:none;display:inline-flex;align-items:center;gap:4px;background:none;border:0;padding:6px 0;font-family:inherit;transition:color .15s}
+.text-link:hover{color:#f5cf72}
+.text-link.muted{color:var(--muted);font-weight:500}
+.text-link.muted:hover{color:var(--text)}
+
+/* Extra Open-Source Strip */
+.oss-strip{margin-top:20px;padding-top:20px;border-top:1px solid var(--line-soft);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.oss-item{text-decoration:none;padding:16px 18px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line-soft);display:flex;flex-direction:column;gap:4px;transition:border-color .15s,background .15s}
+.oss-item:hover{border-color:rgba(232,184,75,.45);background:var(--surface-2)}
+.oss-item b{font-size:14.5px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.oss-item b span{color:var(--accent)}
+.oss-item small{color:var(--muted);font-size:13px;line-height:1.45}
+
+/* Profile Split */
+.profile-split{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.profile-copy h2{margin:0 0 16px;font-size:clamp(32px,4.2vw,50px);font-weight:500;letter-spacing:-.03em;line-height:1.08}
+.profile-copy h2 em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;color:var(--accent)}
+.profile-copy p{margin:0 0 15px;color:var(--muted);font-size:15.5px;line-height:1.68;max-width:42em}
+.profile-copy p strong{color:var(--text);font-weight:600}
+.metrics-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px;padding-top:22px;border-top:1px solid var(--line-soft)}
+.metric b{display:block;font-size:30px;font-weight:600;letter-spacing:-.025em;color:var(--text);font-variant-numeric:tabular-nums;line-height:1.1}
+.metric b i{font-style:normal;color:var(--accent)}
+.metric span{display:block;margin-top:6px;font-size:12.5px;color:var(--muted);line-height:1.4}
+.portrait-frame{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--surface-2);aspect-ratio:4/5;max-width:400px;width:100%;justify-self:end}
+.portrait-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 18%}
+.portrait-cap{padding:14px 16px;background:var(--surface);border-top:1px solid var(--line-soft);position:absolute;bottom:0;left:0;right:0}
+.portrait-cap b{display:block;font-size:14.5px;color:var(--text)}
+.portrait-cap small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+
+/* Experience Ledger */
+.ledger{border-top:1px solid var(--line-soft)}
+.ledger-row{display:grid;grid-template-columns:160px 1.2fr 1.6fr;gap:22px;padding:20px 6px;border-bottom:1px solid var(--line-soft);align-items:baseline}
+.ledger-row:hover{background:var(--surface)}
+.ledger-date{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--accent)}
+.ledger-org{font-size:16.5px;font-weight:600;color:var(--text);letter-spacing:-.01em}
+.ledger-org small{display:block;font-size:12px;color:var(--faint);font-weight:500;margin-top:2px}
+.ledger-desc{color:var(--muted);font-size:14.5px;line-height:1.55}
+.ledger-desc a{color:var(--text);text-decoration-color:var(--accent);text-underline-offset:3px}
+
+/* Stack & Architecture Proof */
+.stack-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:24px}
+.stack-col{padding:20px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line-soft)}
+.stack-col h3{margin:0 0 12px;font-size:14.5px;font-weight:600;color:var(--text);display:flex;align-items:center;gap:8px}
+.stack-col h3 i{width:6px;height:6px;border-radius:2px;background:var(--accent)}
+.stack-list{margin:0;padding:0;list-style:none;display:grid;gap:7px;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted)}
+.tradeoff-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tradeoff{padding:18px 20px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line-soft);border-left:3px solid var(--accent)}
+.tradeoff h4{margin:0 0 6px;font-size:15px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tradeoff h4 span{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--faint);font-weight:400}
+.tradeoff p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+.tradeoff p strong{color:var(--text)}
+
+/* Media / Creator (AetherZone) */
+.mode-switch{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px;gap:4px;margin-bottom:20px}
+.mode-switch button{appearance:none;border:0;background:transparent;color:var(--muted);font:500 13px "Inter",sans-serif;padding:8px 16px;border-radius:7px;min-height:38px;transition:background .15s,color .15s}
+.mode-switch button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);font-weight:600}
+.media-panel[hidden]{display:none}
+.media-note{padding:20px 22px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line-soft);color:var(--muted);font-size:14.5px;max-width:56em}
+.media-note strong{color:var(--text)}
+.creator-card{padding:22px 24px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line-soft);max-width:44em;display:grid;gap:8px}
+.creator-card small{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--accent)}
+.creator-card h3{margin:0;font-size:20px;letter-spacing:-.02em}
+.creator-card p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.6}
+
+/* Contact */
+.contact-box{border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);padding:44px 40px;display:flex;align-items:flex-end;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.contact-box h2{margin:0;font-size:clamp(34px,4.8vw,58px);font-weight:500;letter-spacing:-.035em;line-height:1.05;max-width:12ch}
+.contact-box h2 em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;color:var(--accent)}
+.contact-right{max-width:31em}
+.contact-right p{margin:0 0 20px;color:var(--muted);font-size:15.5px}
+.contact-btns{display:flex;flex-wrap:wrap;gap:10px}
+.copy-msg{margin:12px 0 0;min-height:1.4em;font-size:13.5px;color:var(--good);font-weight:500}
+
+footer{max-width:var(--max);margin:0 auto;padding:24px 32px 44px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--faint);font-size:13px;border-top:1px solid var(--line-soft)}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap}
+.foot-links a{text-decoration:none}
+.foot-links a:hover{color:var(--text)}
+
+/* Case-Study Modal Drawer */
+.modal-backdrop{position:fixed;inset:0;z-index:220;background:rgba(4,5,6,.84);display:none;align-items:center;justify-content:flex-end}
+.modal-backdrop.open{display:flex}
+.modal-drawer{width:min(600px,100vw);height:100dvh;background:var(--surface);border-left:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
+.modal-head{padding:22px 24px 16px;border-bottom:1px solid var(--line-soft);display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.modal-head small{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--accent);display:block;margin-bottom:4px}
+.modal-head h3{margin:0;font-size:24px;letter-spacing:-.02em}
+.modal-close{appearance:none;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);font-size:20px;line-height:1;flex:none}
+.modal-close:hover{border-color:var(--accent);color:var(--accent)}
+.modal-body{padding:20px 24px 28px;overflow-y:auto;display:grid;gap:16px;align-content:start}
+.modal-shot{border-radius:10px;overflow:hidden;border:1px solid var(--line-soft);background:var(--surface-2)}
+.modal-shot img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top center}
+.modal-sec h4{margin:0 0 5px;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--accent)}
+.modal-sec p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.62}
+.modal-sec p strong{color:var(--text)}
+.modal-rag{border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:14px}
+.modal-rag-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--surface);padding:4px;border-radius:8px;border:1px solid var(--line-soft);margin-bottom:10px}
+.modal-rag-tabs button{appearance:none;border:0;background:transparent;color:var(--muted);font:600 12.5px "Inter",sans-serif;padding:8px 6px;border-radius:6px;min-height:36px}
+.modal-rag-tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+.modal-rag-q,.modal-rag-a{font-size:13.5px;line-height:1.5;padding:9px 12px;border-radius:8px}
+.modal-rag-q{background:var(--surface-2);border:1px solid var(--line-soft);margin-bottom:8px;color:var(--text)}
+.modal-rag-a{background:rgba(127,209,139,.08);border:1px solid rgba(127,209,139,.28);color:#d7e7da}
+.modal-rag-a.refuse{background:rgba(226,138,123,.08);border-color:rgba(226,138,123,.32);color:#eed6d2}
+.modal-rag-cite{display:block;margin-top:6px;font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--good)}
+.modal-rag-cite.warn{color:var(--bad)}
+.modal-foot{padding:16px 24px;border-top:1px solid var(--line-soft);background:var(--bg);display:flex;flex-wrap:wrap;gap:10px}
+html.modal-open,html.menu-open{overflow:hidden}
+
+/* Mobile Menu */
+.m-menu{position:fixed;inset:0;z-index:180;background:var(--bg);display:none;flex-direction:column;justify-content:center;padding:32px;gap:12px}
+.m-menu.open{display:flex}
+.m-menu a{font-size:30px;font-weight:600;letter-spacing:-.025em;text-decoration:none;color:var(--muted);padding:8px 0}
+.m-menu a:hover,.m-menu a:focus-visible{color:var(--text)}
+.m-close{position:absolute;top:18px;right:20px;appearance:none;background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:10px;width:44px;height:44px;font-size:22px}
+
+/* Responsive (verified down to 320px) */
+@media(max-width:1024px){
+  .stack-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stage{grid-template-columns:1fr;gap:14px}
+  .poster.span2{grid-template-columns:1fr}
+  .poster.span2 .poster-media{border-right:0;border-bottom:1px solid var(--line-soft);min-height:220px}
+  .profile-split{grid-template-columns:1fr;gap:30px}
+  .portrait-frame{justify-self:start;max-width:340px}
+  .ledger-row{grid-template-columns:1fr;gap:6px;padding:16px 4px}
+}
+@media(max-width:760px){
+  .top-nav{display:none}
+  .burger{display:inline-flex;align-items:center}
+  .topbar-in,.stage-wrap,.section,footer{padding-left:20px;padding-right:20px}
+  .poster-grid,.tradeoff-grid,.oss-strip{grid-template-columns:1fr}
+  .contact-box{padding:30px 22px}
+  .hero{min-height:min(82dvh,680px);padding:88px 18px 34px}
+  .hero-art{width:100%;max-width:520px}
+}
+@media(max-width:480px){
+  .stack-cols{grid-template-columns:1fr}
+  .metrics-row{grid-template-columns:1fr;gap:14px}
+  .topbar-in,.stage-wrap,.section,footer{padding-left:16px;padding-right:16px}
+  .hero{padding:84px 16px 28px}
+  .hero-identity{max-width:100%;padding:6px 10px 6px 6px;gap:9px}
+  .hero-avail{font-size:11.5px}
+  .hero h1{font-size:clamp(34px,11.2vw,46px)}
+  .hero-sub{font-size:14.5px}
+  .hero-actions{width:100%;flex-direction:column;align-items:stretch}
+  .hero-actions .btn{width:100%}
+  .poster-body{padding:20px 18px}
+  .modal-head,.modal-body,.modal-foot{padding-left:16px;padding-right:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .stage-card,.poster,.btn,.nav-cta,.topbar{transition:none;transform:none}
+}
 </style>
 </head>
 <body>
-<a class="skip" href="#about">Skip to content</a>
+<a class="skip" href="#work">Skip to selected work</a>
 <div id="progress" aria-hidden="true"></div>
-<button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-panel" aria-label="Open menu"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
-<div class="menu-backdrop" id="menu-backdrop" aria-hidden="true"></div>
-<nav class="menu-panel" id="menu-panel" aria-label="All sections" aria-hidden="true" inert>
-  <p class="menu-title">Sections</p>
-  <div class="menu-list">
-    <a href="#top" data-menu="home"><span class="num">00</span>Home<span class="arr" aria-hidden="true">→</span></a>
-    <a href="#about" data-nav="about"><span class="num">01</span>About<span class="arr" aria-hidden="true">→</span></a>
-    <a href="#projects" data-nav="projects"><span class="num">02</span>Projects<span class="arr" aria-hidden="true">→</span></a>
-    <a href="#skills" data-nav="skills"><span class="num">03</span>Skills<span class="arr" aria-hidden="true">→</span></a>
-    <a href="#education" data-nav="education"><span class="num">04</span>Education<span class="arr" aria-hidden="true">→</span></a>
-    <a href="#contact" data-nav="contact"><span class="num">05</span>Contact<span class="arr" aria-hidden="true">→</span></a>
-  </div>
-  <div class="menu-foot">Open to remote internships · 20 hrs/week<br><a href="mailto:tejmotipalli@gmail.com">tejmotipalli@gmail.com</a></div>
-</nav>
 
-<div class="layout" id="top">
-<header class="rail">
-  <div class="rail-top">
-    <picture><source srcset="assets/profile.webp" type="image/webp"><img class="photo" src="assets/profile.jpg" alt="Portrait of Motipalli Tej Raghuveer" width="76" height="76" fetchpriority="high"></picture>
-    <span class="avail"><i></i>Open to remote internships</span>
-  </div>
-  <h1>Tej Raghuveer</h1>
-  <p class="role">AI Product Engineer</p>
-  <p class="intro">I build <strong>AI products on a real software foundation</strong> — a RAG study assistant that cites its sources, a voice agent that coaches interview answers, and a multi-tenant SaaS backend with proper auth. Products you can open and try, not demos that fall apart.</p>
-  <p class="meta">Motipalli Tej Raghuveer<br>Rajahmundry, Andhra Pradesh · B.Tech, 3rd year<br>Remote · 20 hrs/week · can start immediately</p>
-  <nav class="rail-nav" aria-label="Sections">
-    <a href="#about" data-nav="about"><span class="num">01</span><span class="bar"></span>About</a>
-    <a href="#projects" data-nav="projects"><span class="num">02</span><span class="bar"></span>Projects</a>
-    <a href="#skills" data-nav="skills"><span class="num">03</span><span class="bar"></span>Skills</a>
-    <a href="#education" data-nav="education"><span class="num">04</span><span class="bar"></span>Education</a>
-    <a href="#contact" data-nav="contact"><span class="num">05</span><span class="bar"></span>Contact</a>
-  </nav>
-  <div class="rail-actions">
-    <div class="btns">
-      <a class="btn primary" href="#projects">View Projects <span aria-hidden="true">→</span></a>
-      <a class="btn" href="assets/Motipalli-Tej-Raghuveer-Resume.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Download Resume</a>
-      <a class="btn" href="#contact">Contact Me</a>
-    </div>
-    <div class="socials">
-      <a href="https://github.com/tejraghuveer" target="_blank" rel="noopener" aria-label="GitHub profile"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a>
-      <a href="https://www.linkedin.com/in/tej-motipalli-415027391" target="_blank" rel="noopener" aria-label="LinkedIn profile"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.55V9h3.57v11.45Z"/></svg></a>
-      <a href="mailto:tejmotipalli@gmail.com" aria-label="Email Tej"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></a>
-    </div>
+<header class="topbar" id="topbar">
+  <div class="topbar-in">
+    <a class="wordmark" href="#top" aria-label="Tej Raghuveer Home">TR<span>.</span></a>
+    <nav class="top-nav" aria-label="Primary">
+      <a href="#work" data-nav="work">Work</a>
+      <a href="#profile" data-nav="profile">Profile</a>
+      <a href="#experience" data-nav="experience">Experience</a>
+      <a href="#stack" data-nav="stack">Stack</a>
+      <a href="#media" data-nav="media">Creator</a>
+      <a class="nav-cta" href="#contact">Let's talk</a>
+    </nav>
+    <button class="burger" id="burger-btn" type="button" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
   </div>
 </header>
-<main>
-<section id="about" class="about">
-  <div class="sec-head reveal"><span class="num">01</span><h2>About</h2><span class="rule"></span></div>
-  <div class="reveal">
-    <p>I'm Tej, a 3rd-year B.Tech Data Science student at Godavari Global University, Rajahmundry. I build <strong>practical AI products</strong> — and I own the whole stack underneath them: Python backends, databases, auth, and the failure cases.</p>
-    <p>Tools alone aren't the skill. The skill is knowing when AI should answer, when it should cite, and when it should <strong>refuse instead of guessing</strong>. That's the engineer I'm deliberately becoming — shipping in public on <a href="https://github.com/tejraghuveer" target="_blank" rel="noopener">GitHub</a> and looking for a remote internship where I can build with a real team.</p>
-  </div>
-  <div class="stats reveal">
-    <div class="stat"><b>19<em>/20</em></b><span>Hit@3 retrieval on StudyLens' 20-question labeled synthetic sample (95%) — scope stated, not inflated</span></div>
-    <div class="stat"><b>5</b><span>featured builds — RAG, voice agent, SaaS backend, PWA, hackathon prototype</span></div>
-    <div class="stat"><b>20<em>h</em></b><span>per week, remote, alongside college — available to start now</span></div>
-  </div>
-  <div class="roles reveal">
-    <h3>What I'm looking for</h3>
-    <p>A remote internship where I can ship real product work alongside college — and grow toward AI product engineering.</p>
-    <div class="chips"><span class="chip plain">AI Product Intern</span><span class="chip plain">GenAI Developer</span><span class="chip plain">Python Backend</span><span class="chip plain">Full-Stack Developer</span><span class="chip plain">Software Engineer Intern</span></div>
-    <p class="avail-line">Remote · part-time, 20 hrs/week · can start immediately</p>
-  </div>
-</section>
 
-<section id="projects">
-  <div class="sec-head reveal"><span class="num">02</span><h2>Projects</h2><span class="rule"></span></div>
-  <p class="sec-sub reveal">Proof first: the problem, what I actually built, and the evidence. Code is public — click through and judge it yourself.</p>
-  <div class="bento">
+<div class="m-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true" inert>
+  <button class="m-close" id="m-close" type="button" aria-label="Close menu">×</button>
+  <a href="#work">Work</a>
+  <a href="#profile">Profile</a>
+  <a href="#experience">Experience</a>
+  <a href="#stack">Stack &amp; Proof</a>
+  <a href="#media">AetherZone</a>
+  <a href="#contact">Contact</a>
+</div>
 
-  <article class="card wide reveal">
-    <div class="card-top"><span class="kind"><b>01</b> · Applied AI / RAG · Flagship</span><span class="status">Live demo</span>
-      <div class="card-links">
-        <a href="https://tejraghuveer.github.io/rag-assistant" target="_blank" rel="noopener" aria-label="StudyLens live demo">Live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-        <a href="https://github.com/tejraghuveer/rag-assistant" target="_blank" rel="noopener" aria-label="StudyLens on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a>
-      </div></div>
-    <h3><a href="https://tejraghuveer.github.io/rag-assistant" target="_blank" rel="noopener">StudyLens</a></h3>
-    <p class="tagline">A study assistant that answers from your PDFs — with page citations, or not at all.</p>
-    <p class="desc">Students ask chatbots about course material and get confident answers that may not match their notes. StudyLens is a retrieval-augmented assistant over uploaded PDFs: <strong>page-aware chunking</strong>, local embeddings, vector search, and <strong>citation-validated answers</strong>. When the material doesn't contain the answer, it replies <strong>“Not in your notes”</strong> instead of hallucinating.</p>
-    <div class="demo" aria-label="How StudyLens answers">
-      <div class="demo-head"><b>AI that shows its work</b><span>Try both cases ↓</span></div>
-      <div class="demo-tabs" role="tablist" aria-label="StudyLens answer examples">
-        <button role="tab" id="tab-in" aria-selected="true" aria-controls="chat-box">In your notes</button>
-        <button role="tab" id="tab-out" aria-selected="false" aria-controls="chat-box" tabindex="-1">Not in your notes</button>
-      </div>
-      <div class="chat" id="chat-box" role="tabpanel" aria-live="polite"></div>
-      <p class="demo-foot">Illustration of the behaviour — try the real thing in the <a href="https://tejraghuveer.github.io/rag-assistant" target="_blank" rel="noopener">live browser demo</a>.</p>
+<main id="top">
+
+<!-- Hero -->
+<section class="hero" aria-label="Introduction">
+  <div class="hero-art-wrap" aria-hidden="true">
+    <img class="hero-art" src="assets/showcase/hero-sculpture.jpg" alt="" width="1344" height="768" fetchpriority="high" decoding="async">
+  </div>
+  <div class="hero-vignette" aria-hidden="true"></div>
+  <div class="hero-content">
+    <div class="hero-identity">
+      <picture>
+        <source srcset="assets/profile.webp" type="image/webp">
+        <img class="hero-avatar" src="assets/profile.jpg" alt="Portrait of Motipalli Tej Raghuveer" width="40" height="40" fetchpriority="high" decoding="async">
+      </picture>
+      <div class="hero-avail"><i aria-hidden="true"></i><span>Open to remote internships · 20 hrs/week · start immediately</span></div>
     </div>
-    <figure class="shot"><img src="assets/studylens.webp" alt="StudyLens browser demo — Ask your notes upload screen" width="960" height="600" loading="lazy" decoding="async"><figcaption>StudyLens · live browser demo</figcaption></figure>
-    <div class="arch"><span class="arch-label">Architecture</span><div class="arch-flow"><span class="node">PDF upload</span><span class="arr">→</span><span class="node">PyMuPDF page chunking</span><span class="arr">→</span><span class="node">MiniLM embeddings</span><span class="arr">→</span><span class="node">Chroma vector search</span><span class="arr">→</span><span class="node hot">Citation check / refusal</span><span class="arr">→</span><span class="node">Answer + page cite</span></div></div>
-    <p class="proof"><strong>19/20 (95% Hit@3)</strong> on a 20-question labeled test set, with automated tests and CI. Honest limits: that test set is a small synthetic sample, and user auth isn't built yet.</p>
-    <details class="case"><summary><span class="chev">▸</span> View case study</summary><div class="case-body">
-      <div><h4>Problem</h4><p>Generic chatbots answer study questions from memory, not from the student's actual notes — confidently, and sometimes wrongly.</p></div>
-      <div><h4>My contribution</h4><p>Solo build: FastAPI backend, ingestion pipeline, retrieval, citation validation, SQLite chat history, and a React demo that runs a quantized embedding model in the browser.</p></div>
-      <div><h4>Key decision</h4><p><strong>Refusal over guessing.</strong> If retrieved passages don't support an answer, the system says so. Trust beats coverage for a study tool.</p></div>
-      <div><h4>Testing &amp; results</h4><p>Labeled 20-question synthetic evaluation: <strong>19/20 Hit@3</strong>. Unit tests + GitHub Actions CI. The sample is small and synthetic — real-world accuracy is not yet measured.</p></div>
-      <div><h4>Limitations &amp; next</h4><p>Text PDFs only, no user authentication yet, hosted LLM path not yet verified end-to-end. Next: auth, larger real evaluation set, OCR for scanned notes.</p></div>
-    </div></details>
-    <div class="chips"><span class="chip">FastAPI</span><span class="chip">PyMuPDF</span><span class="chip">MiniLM embeddings</span><span class="chip">Chroma</span><span class="chip">SQLite</span><span class="chip">React</span></div>
-  </article>
-
-  <article class="card wide reveal">
-    <div class="card-top"><span class="kind"><b>02</b> · Voice AI Agent · Sarvam Hackathon</span><span class="status">Live demo</span>
-      <div class="card-links">
-        <a href="https://speakprep-interview-agent.vercel.app/" target="_blank" rel="noopener" aria-label="SpeakPrep live demo">Live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-        <a href="https://github.com/tejraghuveer/interview-practice-voice-agent" target="_blank" rel="noopener" aria-label="SpeakPrep on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a>
-      </div></div>
-    <h3><a href="https://speakprep-interview-agent.vercel.app/" target="_blank" rel="noopener">SpeakPrep</a></h3>
-    <p class="tagline">A voice interview coach: answer out loud, get scored feedback, hear a better version.</p>
-    <p class="desc">Built for the <strong>Sarvam Year-End Hackathon</strong> on real Sarvam APIs — speech-to-text transcribes your spoken answer (including code-mixed speech), an LLM coach scores it and rewrites it, and text-to-speech reads the improved answer back so you can retry and compare. My first voice-agent build, shipped and deployed during the hackathon.</p>
-    <figure class="shot"><img src="assets/speakprep.webp" alt="SpeakPrep practice studio — interview question with recording controls" width="960" height="546" loading="lazy" decoding="async"><figcaption>SpeakPrep · practice studio</figcaption></figure>
-    <div class="arch"><span class="arch-label">Architecture</span><div class="arch-flow"><span class="node">Mic recording</span><span class="arr">→</span><span class="node">Saaras STT</span><span class="arr">→</span><span class="node hot">Sarvam-105B coach</span><span class="arr">→</span><span class="node">Score + rewrite</span><span class="arr">→</span><span class="node">Bulbul TTS playback</span><span class="arr">→</span><span class="node">Retry &amp; compare</span></div></div>
-    <p class="proof">Live on Vercel with a <strong>demo + bring-your-own-key</strong> mode — no server key is stored, so anyone can try it safely. Question bank across Project / HR / Python / Data Structures topics, filler-word counting, score breakdown.</p>
-    <details class="case"><summary><span class="chev">▸</span> View case study</summary><div class="case-body">
-      <div><h4>Problem</h4><p>Students prepare for interviews by reading answers silently. Speaking under pressure is a different skill — and there's rarely a coach available to listen.</p></div>
-      <div><h4>My contribution</h4><p>Solo build during the hackathon: FastAPI backend wiring three Sarvam APIs (STT, LLM, TTS), recording UI with waveform and review, scoring logic, and deployment.</p></div>
-      <div><h4>Technical challenges</h4><p>Browser <strong>webm audio</strong> handling on both client and server, code-mixed (Telugu-English) transcription, and designing feedback that's specific instead of generic praise.</p></div>
-      <div><h4>Testing &amp; status</h4><p>Verified end-to-end with real API calls: question audio, transcript, feedback, corrected-answer playback. Public demo runs in demo/BYOK mode; hackathon judging is in progress — no results claimed.</p></div>
-      <div><h4>Limitations &amp; next</h4><p>Real-voice testing across more speakers and accents is still limited. Next: session history, more topics, pronunciation-level feedback.</p></div>
-    </div></details>
-    <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Sarvam STT / LLM / TTS</span><span class="chip">Voice agent</span><span class="chip">Vercel</span></div>
-  </article>
-
-  <article class="card reveal">
-    <div class="card-top"><span class="kind"><b>03</b> · Backend / SaaS</span><span class="status proto">Code public</span>
-      <div class="card-links"><a href="https://github.com/tejraghuveer/restroos" target="_blank" rel="noopener" aria-label="RestroOS on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a></div></div>
-    <h3><a href="https://github.com/tejraghuveer/restroos" target="_blank" rel="noopener">RestroOS</a></h3>
-    <p class="tagline">Many restaurants, one system — tenant isolation enforced by the database.</p>
-    <p class="desc">The backend of a multi-tenant restaurant SaaS: <strong>JWT authentication</strong>, <strong>role-based access control</strong>, and <strong>PostgreSQL row-level security</strong>, so one restaurant's data is separated from another's by the database itself — not just application code. My strongest pure-engineering project.</p>
-    <div class="arch"><span class="arch-label">Architecture</span><div class="arch-flow"><span class="node">React / TS client</span><span class="arr">→</span><span class="node">FastAPI + JWT</span><span class="arr">→</span><span class="node">RBAC checks</span><span class="arr">→</span><span class="node hot">PostgreSQL RLS</span></div></div>
-    <p class="proof">Public codebase showing the <strong>auth, RBAC and RLS design</strong> end to end — the parts most student CRUD projects skip.</p>
-    <details class="case"><summary><span class="chev">▸</span> View case study</summary><div class="case-body">
-      <div><h4>Problem</h4><p>Multi-tenant SaaS fails dangerously when tenant separation lives only in application code — one missed filter leaks another customer's data.</p></div>
-      <div><h4>Key decision</h4><p>Push isolation down into <strong>PostgreSQL row-level security policies</strong>, with JWT claims carrying tenant identity and RBAC gating actions per role.</p></div>
-      <div><h4>Status &amp; limits</h4><p>Backend-focused build with a React/TypeScript frontend; not a production deployment with paying tenants, and not presented as one.</p></div>
-    </div></details>
-    <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">JWT</span><span class="chip">RBAC</span><span class="chip">Row-level security</span></div>
-  </article>
-
-  <article class="card reveal">
-    <div class="card-top"><span class="kind"><b>04</b> · Frontend / Product</span><span class="status proto">Code public</span>
-      <div class="card-links"><a href="https://github.com/tejraghuveer/chat2study" target="_blank" rel="noopener" aria-label="Chat2Study on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a></div></div>
-    <h3><a href="https://github.com/tejraghuveer/chat2study" target="_blank" rel="noopener">Chat2Study</a></h3>
-    <p class="tagline">Turns messy AI chat transcripts into structured study notes.</p>
-    <p class="desc">Students learn a lot inside AI chats, then lose it — long transcripts are painful to revise from. Chat2Study is a <strong>React + TypeScript progressive web app</strong> that reorganises a transcript into clean notes you can actually revise from — installable, app-like, built for phones.</p>
-    <div class="arch"><span class="arch-label">Architecture</span><div class="arch-flow"><span class="node">Chat transcript</span><span class="arr">→</span><span class="node hot">Structure parser</span><span class="arr">→</span><span class="node">Notes view</span><span class="arr">→</span><span class="node">Installable PWA</span></div></div>
-    <p class="proof">Shows the other half of my stack: <strong>typed frontend product work</strong>, not just APIs.</p>
-    <details class="case"><summary><span class="chev">▸</span> View case study</summary><div class="case-body">
-      <div><h4>Problem</h4><p>Useful explanations buried in long AI chats are hard to revise from before an exam.</p></div>
-      <div><h4>My contribution</h4><p>Solo frontend build: transcript parsing into structured sections, typed React components, PWA installability for phone-first revision.</p></div>
-      <div><h4>Status &amp; limits</h4><p>Working PWA codebase, public on GitHub. Parsing quality depends on transcript format — more formats are future work.</p></div>
-    </div></details>
-    <div class="chips"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">PWA</span></div>
-  </article>
-
-  <article class="card wide reveal">
-    <div class="card-top"><span class="kind"><b>05</b> · Hackathon / AI Prototype</span><span class="status proto">Prototype</span>
-      <div class="card-links"><a href="https://github.com/tejraghuveer/CrisisLens-AI" target="_blank" rel="noopener" aria-label="CrisisLens AI on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a></div></div>
-    <h3><a href="https://github.com/tejraghuveer/CrisisLens-AI" target="_blank" rel="noopener">CrisisLens AI</a></h3>
-    <p class="tagline">A misinformation-verification prototype built for the MEDHA hackathon.</p>
-    <p class="desc">During a crisis, false claims spread faster than corrections — and checking every claim by hand doesn't scale. CrisisLens helps <strong>verify crisis-related claims</strong> with AI assistance, designed and shipped under hackathon time pressure.</p>
-    <p class="proof">Built and presented at the <strong>MEDHA hackathon</strong>; prototype code is public. It's a prototype, not a production system — and it's labelled that way.</p>
-    <details class="case"><summary><span class="chev">▸</span> View case study</summary><div class="case-body">
-      <div><h4>Problem</h4><p>Crisis misinformation outruns manual fact-checking; people need a fast first-pass signal on a claim.</p></div>
-      <div><h4>Status &amp; limits</h4><p>Hackathon prototype. Verification quality was not benchmarked against a labeled dataset, so no accuracy claims are made.</p></div>
-    </div></details>
-    <div class="chips"><span class="chip">AI verification</span><span class="chip">Hackathon build</span><span class="chip">Prototype</span></div>
-  </article>
-
-  <article class="card small reveal">
-    <div class="card-top"><span class="kind">More work</span>
-      <div class="card-links"><a href="https://github.com/tejraghuveer/zip-reclaim" target="_blank" rel="noopener" aria-label="ZIP Reclaim on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a></div></div>
-    <h3><a href="https://github.com/tejraghuveer/zip-reclaim" target="_blank" rel="noopener">ZIP Reclaim</a></h3>
-    <p class="desc">A Python tool for working with NTFS/ZIP data, shipped with CI tests — small, focused, and verified automatically.</p>
-    <div class="chips"><span class="chip">Python</span><span class="chip">CI tests</span></div>
-  </article>
-
-  <article class="card small reveal">
-    <div class="card-top"><span class="kind">More work</span>
-      <div class="card-links"><a href="https://github.com/tejraghuveer/student-buddy-extension" target="_blank" rel="noopener" aria-label="Student Buddy on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a></div></div>
-    <h3><a href="https://github.com/tejraghuveer/student-buddy-extension" target="_blank" rel="noopener">Student Buddy</a></h3>
-    <p class="desc">A Manifest V3 Chrome extension for students — browser-platform work beyond the usual web stack.</p>
-    <div class="chips"><span class="chip">Chrome extension</span><span class="chip">Manifest V3</span></div>
-  </article>
-
-  </div>
-  <a class="next-link reveal" href="#skills">Next · Skills <span class="arr" aria-hidden="true">↓</span></a>
-</section>
-
-<section id="skills">
-  <div class="sec-head reveal"><span class="num">03</span><h2>Skills</h2><span class="rule"></span></div>
-  <p class="sec-sub reveal">No percentage bars, no buzzword soup. Everything below is used in a public project above — that's the standard I hold this list to.</p>
-  <div class="skills-grid">
-    <div class="skill-card reveal"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>Programming Languages</h3><span class="from">Every project</span>
-      <div class="chips"><span class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">SQL</span></div></div>
-    <div class="skill-card reveal"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg>AI &amp; Machine Learning</h3><span class="from">StudyLens · SpeakPrep</span>
-      <div class="chips"><span class="chip">RAG</span><span class="chip">Embeddings</span><span class="chip">Chroma / vector search</span><span class="chip">LLM APIs</span><span class="chip">Sarvam STT / TTS</span><span class="chip">PyMuPDF</span></div></div>
-    <div class="skill-card reveal"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>Backend Development</h3><span class="from">RestroOS · StudyLens · SpeakPrep</span>
-      <div class="chips"><span class="chip">FastAPI</span><span class="chip">REST APIs</span><span class="chip">JWT auth</span><span class="chip">RBAC</span><span class="chip">SQLAlchemy</span></div></div>
-    <div class="skill-card reveal"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M6.5 6.5h.01M9.5 6.5h.01"/></svg>Frontend Development</h3><span class="from">Chat2Study · StudyLens demo</span>
-      <div class="chips"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">PWA</span><span class="chip">HTML / CSS</span></div></div>
-    <div class="skill-card reveal"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Databases</h3><span class="from">RestroOS · StudyLens</span>
-      <div class="chips"><span class="chip">PostgreSQL</span><span class="chip">Row-level security</span><span class="chip">SQLite</span><span class="chip">Chroma</span></div></div>
-    <div class="skill-card reveal"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7Z"/></svg>Developer Tools</h3><span class="from">Every project</span>
-      <div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">GitHub Actions CI</span><span class="chip">pytest</span><span class="chip">Vitest</span><span class="chip">Docker</span></div></div>
-    <div class="skill-card reveal"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m0 0-5 5m5-5 5 5"/><path d="M4 21h16"/></svg>Deployment</h3><span class="from">SpeakPrep · StudyLens · this site</span>
-      <div class="chips"><span class="chip">Vercel</span><span class="chip">GitHub Pages</span><span class="chip">Docker</span></div></div>
-  </div>
-  <p class="skill-note reveal">Currently going deeper on: DSA, testing, deployment, and evaluating AI systems properly — the unglamorous parts that make AI products trustworthy.</p>
-</section>
-
-<section id="education">
-  <div class="sec-head reveal"><span class="num">04</span><h2>Education &amp; hackathons</h2><span class="rule"></span></div>
-  <div class="timeline reveal">
-    <div class="tl-item"><span class="when">Dec 2026 · In progress</span><h3>Sarvam Year-End Hackathon</h3><p>Building <strong>SpeakPrep</strong>, a voice interview coach on Sarvam's STT, LLM and TTS APIs. Shipped and deployed during the hackathon; judging in progress.</p></div>
-    <div class="tl-item"><span class="when">2026</span><h3>BuildSetu Hackathon — Round 1 selected</h3><p>Selected in Round 1 with an interview-practice voice agent concept; prototype round ahead.</p></div>
-    <div class="tl-item"><span class="when">2026</span><h3>HRA Groups National Hackathon</h3><p>Participation certificate.</p></div>
-    <div class="tl-item"><span class="when">Hackathon</span><h3>MEDHA Hackathon</h3><p>Built and presented <strong>CrisisLens AI</strong>, a misinformation-verification prototype, under hackathon time pressure.</p></div>
-    <div class="tl-item"><span class="when">2024 – Present</span><h3>B.Tech, Data Science</h3><p>Godavari Global University, Rajahmundry, Andhra Pradesh. Currently in 3rd year.</p></div>
-  </div>
-</section>
-
-<section id="contact" class="contact">
-  <div class="sec-head reveal"><span class="num">05</span><h2>Contact</h2><span class="rule"></span></div>
-  <div class="reveal">
-    <h2 class="big">Let's build something <span class="hl">real.</span></h2>
-    <p>Recruiting for a remote AI, Python, or full-stack internship? I'm available 20 hrs/week alongside college and can start immediately — and I'm happy to walk through any project on this page, code and all.</p>
-    <div class="btns">
-      <a class="btn primary" href="mailto:tejmotipalli@gmail.com">tejmotipalli@gmail.com</a>
-      <button class="btn" id="copy-email" type="button">Copy email</button>
-      <a class="btn" href="assets/Motipalli-Tej-Raghuveer-Resume.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Download Resume</a>
-      <a class="btn" href="https://www.linkedin.com/in/tej-motipalli-415027391" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <h1>Tej Raghuveer</h1>
+    <p class="hero-role">AI Product Engineer · Python, FastAPI, React, RAG</p>
+    <p class="hero-sub">B.Tech Data Science, <strong>Godavari Global University (GGU)</strong>, graduating 2028. Building practical AI products and the full-stack backends underneath them.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#work">Explore selected work ↓</a>
+      <a class="btn" href="assets/Motipalli-Tej-Raghuveer-Resume.pdf" download>Download Resume</a>
       <a class="btn" href="https://github.com/tejraghuveer" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn" href="https://www.linkedin.com/in/tej-motipalli-415027391" target="_blank" rel="noopener">LinkedIn ↗</a>
     </div>
-    <p class="copy-note" id="copy-note" aria-live="polite"></p>
   </div>
 </section>
+
+<!-- Stage Cards -->
+<section class="stage-wrap" aria-label="Featured showcase highlights">
+  <div class="stage">
+    <button class="stage-card" type="button" data-open-case="speakprep">
+      <div class="stage-media">
+        <img src="assets/speakprep.webp" alt="SpeakPrep voice interview agent practice studio screenshot" width="960" height="546" decoding="sync">
+      </div>
+      <div class="stage-cap">
+        <div><small>Voice AI · Live demo</small><b>SpeakPrep</b></div>
+        <span>View →</span>
+      </div>
+    </button>
+    <button class="stage-card center" type="button" data-open-case="studylens">
+      <div class="stage-media">
+        <img src="assets/studylens.webp" alt="StudyLens live RAG browser interface screenshot" width="960" height="600" decoding="sync">
+      </div>
+      <div class="stage-cap">
+        <div><small>Flagship · Live demo</small><b>StudyLens RAG</b></div>
+        <span>19/20 (synthetic) →</span>
+      </div>
+    </button>
+    <button class="stage-card" type="button" data-open-case="hakku">
+      <div class="stage-media art" aria-hidden="true">
+        <div class="diag-flow">
+          <span class="diag-node">Citizen query</span><span class="diag-arr">→</span>
+          <span class="diag-node hot">Rules engine</span><span class="diag-arr">→</span>
+          <span class="diag-node">LLM explains</span>
+        </div>
+      </div>
+      <div class="stage-cap">
+        <div><small>Quackathon · Live</small><b>Hakku</b></div>
+        <span>View →</span>
+      </div>
+    </button>
+  </div>
+</section>
+
+<!-- 01 Selected Work -->
+<section class="section" id="work">
+  <div class="sec-top">
+    <div>
+      <span class="sec-kicker"><span class="mono">01</span> Selected work</span>
+      <h2 class="sec-title">AI products &amp; <em>full-stack builds.</em></h2>
+    </div>
+    <p class="sec-lead">Six verified builds. Filter by domain or open any case-study drawer for the problem, stack, architecture decision, and honest limits.</p>
+  </div>
+
+  <div class="filter-row">
+    <div class="filter-tabs" role="tablist" aria-label="Filter projects by domain">
+      <button class="filter-btn" role="tab" type="button" data-filter="all" aria-selected="true">All <span class="cnt" data-cnt="all">6</span></button>
+      <button class="filter-btn" role="tab" type="button" data-filter="ai" aria-selected="false" tabindex="-1">AI &amp; Agents <span class="cnt" data-cnt="ai">4</span></button>
+      <button class="filter-btn" role="tab" type="button" data-filter="fullstack" aria-selected="false" tabindex="-1">Full-Stack <span class="cnt" data-cnt="fullstack">3</span></button>
+    </div>
+    <span class="filter-count" id="filter-status" aria-live="polite">Showing 6 projects</span>
+  </div>
+
+  <div class="poster-grid" id="project-grid">
+
+    <!-- 1. StudyLens -->
+    <article class="poster span2 reveal" data-domains="ai fullstack">
+      <div class="poster-media bezel">
+        <span class="poster-badge live">Live demo</span>
+        <img src="assets/studylens.webp" alt="StudyLens live RAG browser demo screenshot" width="960" height="600" loading="lazy" decoding="async">
+      </div>
+      <div class="poster-body">
+        <div class="poster-meta"><span><span class="num">01</span> AI &amp; RAG</span><span>19/20 Hit@3 (synthetic eval set)</span></div>
+        <h3><a href="https://tejraghuveer.github.io/rag-assistant" target="_blank" rel="noopener">StudyLens</a></h3>
+        <p>RAG study assistant over uploaded PDFs: <strong>PyMuPDF page-aware chunking</strong>, local MiniLM embeddings, Chroma vector search, and <strong>citation-backed answers</strong>. When the notes don't support an answer, it replies <strong>“Not in your notes”</strong> instead of guessing. Text PDFs only; no auth yet.</p>
+        <div class="poster-tags"><span class="tag">FastAPI</span><span class="tag">PyMuPDF</span><span class="tag">Chroma</span><span class="tag">SQLite</span><span class="tag">React</span></div>
+        <div class="poster-actions">
+          <div class="link-row">
+            <button class="text-link" type="button" data-open-case="studylens">Case study →</button>
+            <a class="text-link muted" href="https://tejraghuveer.github.io/rag-assistant" target="_blank" rel="noopener">Live ↗</a>
+            <a class="text-link muted" href="https://github.com/tejraghuveer/rag-assistant" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2. Hakku -->
+    <article class="poster reveal" data-domains="ai">
+      <div class="poster-media diagram" aria-hidden="true">
+        <span class="poster-badge live">Live demo</span>
+        <div class="diag-flow">
+          <span class="diag-node">Telugu query</span><span class="diag-arr">→</span>
+          <span class="diag-node hot">Rules engine</span><span class="diag-arr">→</span>
+          <span class="diag-node">LLM explains</span>
+        </div>
+      </div>
+      <div class="poster-body">
+        <div class="poster-meta"><span><span class="num">02</span> Citizen-Rights Agent</span><span>Quackathon · Team Potato</span></div>
+        <h3><a href="https://hakku-topaz.vercel.app" target="_blank" rel="noopener">Hakku</a></h3>
+        <p>Telugu-first citizen-rights agent submitted to Quackathon (1 Jan 2027). A deterministic <strong>rules engine decides eligibility</strong>, and the LLM explains the result. Built with <strong>Produck MCP</strong>; the public deploy has no MCP key so no email sends there.</p>
+        <div class="poster-tags"><span class="tag">Python</span><span class="tag">Rules engine</span><span class="tag">Produck MCP</span><span class="tag">Vercel</span></div>
+        <div class="poster-actions">
+          <div class="link-row">
+            <button class="text-link" type="button" data-open-case="hakku">Case study →</button>
+            <a class="text-link muted" href="https://hakku-topaz.vercel.app" target="_blank" rel="noopener">Live ↗</a>
+            <a class="text-link muted" href="https://github.com/tejraghuveer/hakku" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3. SpeakPrep -->
+    <article class="poster reveal" data-domains="ai">
+      <div class="poster-media bezel">
+        <span class="poster-badge live">Live demo</span>
+        <img src="assets/speakprep.webp" alt="SpeakPrep voice interview coach practice studio" width="960" height="546" loading="lazy" decoding="async">
+      </div>
+      <div class="poster-body">
+        <div class="poster-meta"><span><span class="num">03</span> Voice AI Agent</span><span>Sarvam voice APIs</span></div>
+        <h3><a href="https://speakprep-interview-agent.vercel.app/" target="_blank" rel="noopener">SpeakPrep</a></h3>
+        <p>Voice interview agent on <strong>Sarvam STT, LLM &amp; TTS</strong> APIs. Transcribes spoken answers (including code-mixed speech), scores them, and plays back a better version. Live deploy runs in <strong>demo + BYOK mode</strong> with no server key stored.</p>
+        <div class="poster-tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Sarvam APIs</span><span class="tag">Vercel</span></div>
+        <div class="poster-actions">
+          <div class="link-row">
+            <button class="text-link" type="button" data-open-case="speakprep">Case study →</button>
+            <a class="text-link muted" href="https://speakprep-interview-agent.vercel.app/" target="_blank" rel="noopener">Live ↗</a>
+            <a class="text-link muted" href="https://github.com/tejraghuveer/interview-practice-voice-agent" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 4. RestroOS -->
+    <article class="poster reveal" data-domains="fullstack">
+      <div class="poster-media diagram" aria-hidden="true">
+        <span class="poster-badge amber">Code public</span>
+        <div class="diag-flow">
+          <span class="diag-node">React / TS</span><span class="diag-arr">→</span>
+          <span class="diag-node">FastAPI + JWT</span><span class="diag-arr">→</span>
+          <span class="diag-node hot">PostgreSQL RLS</span>
+        </div>
+      </div>
+      <div class="poster-body">
+        <div class="poster-meta"><span><span class="num">04</span> Full-Stack SaaS</span><span>GitHub Actions CI</span></div>
+        <h3><a href="https://github.com/tejraghuveer/restroos" target="_blank" rel="noopener">RestroOS</a></h3>
+        <p>Multi-tenant restaurant SaaS backend with <strong>JWT auth</strong>, <strong>RBAC</strong>, and <strong>PostgreSQL row-level security (RLS)</strong> enforcing tenant separation inside the database itself, with GitHub Actions CI.</p>
+        <div class="poster-tags"><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">SQLAlchemy</span><span class="tag">GitHub Actions</span></div>
+        <div class="poster-actions">
+          <div class="link-row">
+            <button class="text-link" type="button" data-open-case="restroos">Case study →</button>
+            <a class="text-link muted" href="https://github.com/tejraghuveer/restroos" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 5. Chat2Study -->
+    <article class="poster reveal" data-domains="fullstack">
+      <div class="poster-media diagram" aria-hidden="true">
+        <span class="poster-badge">Code public</span>
+        <div class="diag-flow">
+          <span class="diag-node">AI chat</span><span class="diag-arr">→</span>
+          <span class="diag-node hot">Structure parser</span><span class="diag-arr">→</span>
+          <span class="diag-node">Mobile PWA</span>
+        </div>
+      </div>
+      <div class="poster-body">
+        <div class="poster-meta"><span><span class="num">05</span> Frontend / PWA</span><span>React + TS</span></div>
+        <h3><a href="https://github.com/tejraghuveer/chat2study" target="_blank" rel="noopener">Chat2Study</a></h3>
+        <p>Installable <strong>React + TypeScript PWA</strong> that restructures long AI chat transcripts into clean, scannable study notes built for phone-first exam revision.</p>
+        <div class="poster-tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">PWA</span></div>
+        <div class="poster-actions">
+          <div class="link-row">
+            <button class="text-link" type="button" data-open-case="chat2study">Case study →</button>
+            <a class="text-link muted" href="https://github.com/tejraghuveer/chat2study" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 6. CrisisLens AI -->
+    <article class="poster span2 reveal" data-domains="ai">
+      <div class="poster-media diagram" aria-hidden="true">
+        <span class="poster-badge">Prototype</span>
+        <div class="diag-flow">
+          <span class="diag-node">Crisis claim</span><span class="diag-arr">→</span>
+          <span class="diag-node hot">AI triage</span><span class="diag-arr">→</span>
+          <span class="diag-node">First-pass signal</span>
+        </div>
+      </div>
+      <div class="poster-body">
+        <div class="poster-meta"><span><span class="num">06</span> MEDHA Hackathon</span><span>Prototype</span></div>
+        <h3><a href="https://github.com/tejraghuveer/CrisisLens-AI" target="_blank" rel="noopener">CrisisLens AI</a></h3>
+        <p>Misinformation-verification prototype built under MEDHA hackathon time constraints for rapid first-pass claim triage — explicitly scoped without unverified accuracy claims.</p>
+        <div class="poster-tags"><span class="tag">AI verification</span><span class="tag">Hackathon prototype</span></div>
+        <div class="poster-actions">
+          <div class="link-row">
+            <button class="text-link" type="button" data-open-case="crisislens">Case study →</button>
+            <a class="text-link muted" href="https://github.com/tejraghuveer/CrisisLens-AI" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="oss-strip">
+    <a class="oss-item" href="https://github.com/tejraghuveer/zip-reclaim" target="_blank" rel="noopener">
+      <b>zip-reclaim <span aria-hidden="true">↗</span></b>
+      <small>Python NTFS/ZIP utility shipped with automated CI tests.</small>
+    </a>
+    <a class="oss-item" href="https://github.com/tejraghuveer/student-buddy-extension" target="_blank" rel="noopener">
+      <b>student-buddy-extension <span aria-hidden="true">↗</span></b>
+      <small>Manifest V3 Chrome extension for student productivity.</small>
+    </a>
+  </div>
+</section>
+
+<!-- 02 Profile -->
+<section class="section" id="profile">
+  <div class="profile-split">
+    <div class="profile-copy reveal">
+      <span class="sec-kicker"><span class="mono">02</span> Profile</span>
+      <h2>Applied AI on a <em>Python &amp; full-stack</em> foundation.</h2>
+      <p>I'm <strong>Motipalli Tej Raghuveer</strong>, a <strong>B.Tech 3rd year Data Science</strong> student at <strong>Godavari Global University (GGU)</strong>, Rajahmundry — graduating <strong>2028</strong>.</p>
+      <p>I focus on building practical AI products where the engineering underneath holds up: <strong>retrieval with page citations and refusal</strong>, <strong>deterministic rules paired with LLM explanations</strong>, and <strong>multi-tenant backends with database-enforced isolation</strong>. Open to remote internships, part-time alongside college, <strong>20 hrs/week</strong>, available to start immediately.</p>
+      <div class="metrics-row">
+        <div class="metric"><b>19<i>/20</i></b><span>StudyLens Hit@3 (synthetic eval set, 20 labeled questions)</span></div>
+        <div class="metric"><b>6</b><span>Featured builds with public source code</span></div>
+        <div class="metric"><b>20<i>h</i></b><span>Per week, remote — start immediately</span></div>
+      </div>
+    </div>
+    <div class="portrait-frame reveal">
+      <picture>
+        <source srcset="assets/profile.webp" type="image/webp">
+        <img src="assets/profile.jpg" alt="Portrait of Motipalli Tej Raghuveer" width="400" height="500" loading="lazy" decoding="async">
+      </picture>
+      <div class="portrait-cap">
+        <b>Motipalli Tej Raghuveer</b>
+        <small>B.Tech Data Science · GGU, graduating 2028</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 Experience & Hackathons -->
+<section class="section" id="experience">
+  <div class="sec-top">
+    <div>
+      <span class="sec-kicker"><span class="mono">03</span> Track record</span>
+      <h2 class="sec-title">Hackathons &amp; <em>education.</em></h2>
+    </div>
+    <p class="sec-lead">Only verified submissions, selections, and participation — exact status stated plainly.</p>
+  </div>
+  <div class="ledger">
+    <div class="ledger-row reveal">
+      <span class="ledger-date">1 Jan 2027</span>
+      <div class="ledger-org">Quackathon — Hakku<small>Submitted · Team Potato</small></div>
+      <div class="ledger-desc">Submitted <strong>Hakku</strong>, a Telugu-first citizen-rights agent (<a href="https://hakku-topaz.vercel.app" target="_blank" rel="noopener">live demo</a> · <a href="https://github.com/tejraghuveer/hakku" target="_blank" rel="noopener">repo</a>). Rules engine decides eligibility; LLM explains.</div>
+    </div>
+    <div class="ledger-row reveal">
+      <span class="ledger-date">29 Dec 2026</span>
+      <div class="ledger-org">Sarvam Year-End Hackathon<small>Submitted · Results pending</small></div>
+      <div class="ledger-desc">Final submission completed with <strong>SpeakPrep</strong>: <strong>319 points, rank 205</strong>, results pending.</div>
+    </div>
+    <div class="ledger-row reveal">
+      <span class="ledger-date">2026</span>
+      <div class="ledger-org">BuildSetu Hackathon<small>Round 1 selected</small></div>
+      <div class="ledger-desc">Selected in Round 1 with a voice interview-practice agent concept.</div>
+    </div>
+    <div class="ledger-row reveal">
+      <span class="ledger-date">2026</span>
+      <div class="ledger-org">HRA Groups National Hackathon 2026<small>Participation</small></div>
+      <div class="ledger-desc">Participation certificate.</div>
+    </div>
+    <div class="ledger-row reveal">
+      <span class="ledger-date">Hackathon</span>
+      <div class="ledger-org">MEDHA Hackathon<small>Prototype built</small></div>
+      <div class="ledger-desc">Built and presented <strong>CrisisLens AI</strong>, a misinformation-verification prototype.</div>
+    </div>
+    <div class="ledger-row reveal">
+      <span class="ledger-date">2024 – 2028</span>
+      <div class="ledger-org">Godavari Global University (GGU)<small>Rajahmundry, Andhra Pradesh</small></div>
+      <div class="ledger-desc">Current student — <strong>B.Tech 3rd year, Data Science</strong>, graduating 2028.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 Stack & Architecture Proof -->
+<section class="section" id="stack">
+  <div class="sec-top">
+    <div>
+      <span class="sec-kicker"><span class="mono">04</span> Stack &amp; proof</span>
+      <h2 class="sec-title">Verified tools &amp; <em>trade-offs.</em></h2>
+    </div>
+    <p class="sec-lead">Every tool listed below appears in a public project above — paired with the engineering trade-offs behind each build.</p>
+  </div>
+  <div class="stack-cols">
+    <div class="stack-col reveal">
+      <h3><i></i>AI &amp; Agents</h3>
+      <ul class="stack-list">
+        <li>RAG</li>
+        <li>Embeddings</li>
+        <li>Chroma</li>
+        <li>PyMuPDF</li>
+        <li>Sarvam voice APIs</li>
+        <li>Produck MCP (Hakku)</li>
+      </ul>
+    </div>
+    <div class="stack-col reveal">
+      <h3><i></i>Backend &amp; Data</h3>
+      <ul class="stack-list">
+        <li>Python</li>
+        <li>FastAPI</li>
+        <li>REST APIs</li>
+        <li>PostgreSQL</li>
+        <li>SQLite</li>
+        <li>SQLAlchemy / SQL</li>
+      </ul>
+    </div>
+    <div class="stack-col reveal">
+      <h3><i></i>Frontend</h3>
+      <ul class="stack-list">
+        <li>JavaScript</li>
+        <li>TypeScript</li>
+        <li>React</li>
+        <li>PWA</li>
+      </ul>
+    </div>
+    <div class="stack-col reveal">
+      <h3><i></i>Tooling &amp; Testing</h3>
+      <ul class="stack-list">
+        <li>Git</li>
+        <li>GitHub Actions</li>
+        <li>Docker</li>
+        <li>pytest</li>
+        <li>Vitest</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tradeoff-grid">
+    <div class="tradeoff reveal">
+      <h4>StudyLens <span>Refusal vs. coverage</span></h4>
+      <p><strong>Trade-off:</strong> Refuses out-of-scope prompts instead of guessing from LLM memory. Lower answer rate, higher trust — backed by page citations. 19/20 Hit@3 (synthetic eval set).</p>
+    </div>
+    <div class="tradeoff reveal">
+      <h4>Hakku <span>Rules vs. free-form LLM</span></h4>
+      <p><strong>Trade-off:</strong> Deterministic rules engine decides eligibility; the LLM only explains it in Telugu. Narrower flexibility, far more reliable eligibility decisions.</p>
+    </div>
+    <div class="tradeoff reveal">
+      <h4>RestroOS <span>DB isolation vs. simplicity</span></h4>
+      <p><strong>Trade-off:</strong> Enforces multi-tenant separation via PostgreSQL RLS policies rather than only handler filters. Extra schema setup, stronger tenant isolation.</p>
+    </div>
+    <div class="tradeoff reveal">
+      <h4>SpeakPrep <span>BYOK safety vs. friction</span></h4>
+      <p><strong>Trade-off:</strong> Ships with demo + bring-your-own-key mode with no server key stored. One extra step for custom keys, zero exposed credentials or runaway bills.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 05 Creator (AetherZone) -->
+<section class="section" id="media">
+  <div class="sec-top">
+    <div>
+      <span class="sec-kicker"><span class="mono">05</span> Side project</span>
+      <h2 class="sec-title">YouTube · <em>AetherZone.</em></h2>
+    </div>
+    <p class="sec-lead">Kept light behind a tab so recruiters stay focused on engineering first.</p>
+  </div>
+  <div class="mode-switch" role="tablist" aria-label="View mode">
+    <button type="button" role="tab" id="tab-recruiter" aria-selected="true" aria-controls="panel-recruiter">Recruiter view</button>
+    <button type="button" role="tab" id="tab-creator" aria-selected="false" aria-controls="panel-creator" tabindex="-1">AetherZone</button>
+  </div>
+  <div class="media-panel" id="panel-recruiter" role="tabpanel" aria-labelledby="tab-recruiter">
+    <div class="media-note">
+      <strong>Engineering-first default:</strong> No YouTube embeds load on initial visit. Switch to <strong>AetherZone</strong> for channel details.
+    </div>
+  </div>
+  <div class="media-panel" id="panel-creator" role="tabpanel" aria-labelledby="tab-creator" hidden>
+    <div class="creator-card">
+      <small>YouTube · @aetherzone007</small>
+      <h3>AetherZone</h3>
+      <p>Faceless Roblox Shorts channel on YouTube — approximately <strong>2,067 subscribers</strong>. No third-party embeds loaded here to keep the portfolio fast.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 Contact -->
+<section class="section" id="contact">
+  <div class="contact-box reveal">
+    <h2>Let's build something <em>real.</em></h2>
+    <div class="contact-right">
+      <p>Open to remote AI Product / Applied AI, Python backend, or full-stack internships — part-time alongside college, <strong>20 hrs/week</strong>, available to start immediately.</p>
+      <div class="contact-btns">
+        <a class="btn primary" href="mailto:tejmotipalli@gmail.com">tejmotipalli@gmail.com</a>
+        <button class="btn" id="copy-email" type="button">Copy email</button>
+        <a class="btn" href="assets/Motipalli-Tej-Raghuveer-Resume.pdf" download>Resume</a>
+        <a class="btn" href="https://github.com/tejraghuveer" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn" href="https://www.linkedin.com/in/tej-motipalli-415027391" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+      <p class="copy-msg" id="copy-note" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+</main>
 
 <footer>
-  <span>© 2026 Motipalli Tej Raghuveer · Rajahmundry, India</span>
+  <span>© 2027 Motipalli Tej Raghuveer · B.Tech Data Science, GGU Rajahmundry</span>
   <div class="foot-links">
-    <a href="#top">Back to top ↑</a>
-    <a href="#projects">Projects</a>
+    <a href="#top">Top ↑</a>
+    <a href="#work">Work</a>
+    <a href="#stack">Stack</a>
     <a href="https://github.com/tejraghuveer" target="_blank" rel="noopener">GitHub</a>
     <a href="https://www.linkedin.com/in/tej-motipalli-415027391" target="_blank" rel="noopener">LinkedIn</a>
     <a href="mailto:tejmotipalli@gmail.com">Email</a>
   </div>
 </footer>
-</main>
+
+<!-- Case-Study Modal Drawer -->
+<div class="modal-backdrop" id="case-modal" role="dialog" aria-modal="true" aria-labelledby="case-title" aria-hidden="true">
+  <div class="modal-drawer">
+    <div class="modal-head">
+      <div>
+        <small id="case-kicker">Case study</small>
+        <h3 id="case-title">Project</h3>
+      </div>
+      <button class="modal-close" id="case-close" type="button" aria-label="Close case study">×</button>
+    </div>
+    <div class="modal-body" id="case-body"></div>
+    <div class="modal-foot" id="case-foot"></div>
+  </div>
 </div>
 
 <script>
 (function(){
   "use strict";
-  var examples={
-    "tab-in":{q:"“What does my DBMS notes say about normalisation?”",a:"Normalisation organises tables to reduce redundancy — your notes walk through 1NF to BCNF with an example schema.",cite:"Source: DBMS-notes.pdf · page 42",refuse:false},
-    "tab-out":{q:"“What will be in tomorrow's exam paper?”",a:"Not in your notes. I can only answer from the PDFs you've uploaded — and they don't cover that.",cite:"No matching passage found · answer refused",refuse:true}
-  };
-  var box=document.getElementById("chat-box");
-  var tabs=[document.getElementById("tab-in"),document.getElementById("tab-out")];
-  function render(id){
-    var ex=examples[id];box.innerHTML="";
-    var q=document.createElement("div");q.className="bubble q";q.textContent=ex.q;
-    var a=document.createElement("div");a.className="bubble a"+(ex.refuse?" refuse":"");a.textContent=ex.a;
-    var cite=document.createElement("span");cite.className="cite"+(ex.refuse?" warn":"");cite.textContent=ex.cite;
-    a.appendChild(cite);box.appendChild(q);box.appendChild(a);
-    tabs.forEach(function(t){var on=t.id===id;t.setAttribute("aria-selected",on?"true":"false");t.tabIndex=on?0:-1;});
+
+  /* Scroll progress + solid topbar */
+  var topbar = document.getElementById("topbar");
+  var progress = document.getElementById("progress");
+  function onScroll() {
+    var y = window.scrollY || document.documentElement.scrollTop;
+    topbar.classList.toggle("scrolled", y > 24);
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    progress.style.width = (max > 0 ? (y / max) * 100 : 0) + "%";
   }
-  tabs.forEach(function(t,i){
-    t.addEventListener("click",function(){render(t.id);});
-    t.addEventListener("keydown",function(e){
-      if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();var n=tabs[(i+1)%tabs.length];render(n.id);n.focus();}
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* Active nav highlight */
+  var navLinks = document.querySelectorAll("[data-nav]");
+  var secIds = ["work", "profile", "experience", "stack", "media"];
+  var sections = secIds.map(function(id) { return document.getElementById(id); }).filter(Boolean);
+  if ("IntersectionObserver" in window && sections.length) {
+    var spy = new IntersectionObserver(function(entries) {
+      entries.forEach(function(en) {
+        if (en.isIntersecting) {
+          navLinks.forEach(function(a) { a.classList.toggle("active", a.getAttribute("data-nav") === en.target.id); });
+        }
+      });
+    }, { rootMargin: "-30% 0px -58% 0px" });
+    sections.forEach(function(s) { spy.observe(s); });
+  }
+
+  /* Project domain filter (keyboard + mobile friendly) */
+  var filterBtns = Array.prototype.slice.call(document.querySelectorAll(".filter-btn"));
+  var cards = Array.prototype.slice.call(document.querySelectorAll("#project-grid .poster"));
+  var filterStatus = document.getElementById("filter-status");
+  function applyFilter(domain) {
+    var shown = 0;
+    cards.forEach(function(card) {
+      var list = (card.getAttribute("data-domains") || "").split(/\s+/);
+      var show = domain === "all" || list.indexOf(domain) !== -1;
+      card.hidden = !show;
+      if (show) shown++;
+    });
+    filterBtns.forEach(function(btn) {
+      var on = btn.getAttribute("data-filter") === domain;
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+      btn.tabIndex = on ? 0 : -1;
+    });
+    filterStatus.textContent = "Showing " + shown + " project" + (shown === 1 ? "" : "s");
+  }
+  filterBtns.forEach(function(btn, i) {
+    btn.addEventListener("click", function() { applyFilter(btn.getAttribute("data-filter")); });
+    btn.addEventListener("keydown", function(e) {
+      var d = e.key === "ArrowRight" ? 1 : (e.key === "ArrowLeft" ? -1 : 0);
+      if (d) {
+        e.preventDefault();
+        var next = filterBtns[(i + d + filterBtns.length) % filterBtns.length];
+        applyFilter(next.getAttribute("data-filter"));
+        next.focus();
+      }
     });
   });
-  render("tab-in");
-
-  var copyBtn=document.getElementById("copy-email"),note=document.getElementById("copy-note");
-  copyBtn.addEventListener("click",function(){
-    var email="tejmotipalli@gmail.com";
-    function done(){note.textContent="✓ Copied — "+email;copyBtn.textContent="Copied ✓";setTimeout(function(){copyBtn.textContent="Copy email";},2200);}
-    function fail(){note.textContent="Copy didn't work here — the address is "+email;}
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(email).then(done,fail);}
-    else{var ta=document.createElement("textarea");ta.value=email;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy")?done():fail();}catch(e){fail();}document.body.removeChild(ta);}
+  ["all", "ai", "fullstack"].forEach(function(k) {
+    var el = document.querySelector('[data-cnt="' + k + '"]');
+    if (!el) return;
+    el.textContent = k === "all" ? String(cards.length) : String(cards.filter(function(c) {
+      return (c.getAttribute("data-domains") || "").split(/\s+/).indexOf(k) !== -1;
+    }).length);
   });
 
-  var navLinks=document.querySelectorAll("[data-nav]");
-  var sections=["about","projects","skills","education","contact"].map(function(id){return document.getElementById(id);}).filter(Boolean);
-  function setActive(id){navLinks.forEach(function(a){a.classList.toggle("active",a.getAttribute("data-nav")===id);});}
-  if("IntersectionObserver" in window&&sections.length){
-    var spy=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting)setActive(en.target.id);});},{rootMargin:"-30% 0px -55% 0px"});
-    sections.forEach(function(s){spy.observe(s);});
-  }
-  setActive("about");
+  /* Case-Study Modal Drawer */
+  var cases = {
+    "studylens": {
+      kicker: "01 · AI & RAG · Flagship",
+      title: "StudyLens",
+      img: "assets/studylens.webp",
+      problem: "Generic chatbots answer study questions from memory instead of the student's actual notes — confidently drifting from the syllabus.",
+      stack: "Python, FastAPI, PyMuPDF, embeddings, Chroma vector store, SQLite, React, pytest, GitHub Actions.",
+      decision: "<strong>Refusal over guessing.</strong> Citation-backed answers include page references; unsupported queries return “Not in your notes.”",
+      tradeoff: "19/20 Hit@3 (synthetic eval set, 20 labeled questions). Text PDFs only; no user authentication yet.",
+      repo: "https://github.com/tejraghuveer/rag-assistant",
+      demo: "https://tejraghuveer.github.io/rag-assistant"
+    },
+    "hakku": {
+      kicker: "02 · Citizen-Rights Agent · Quackathon (Team Potato)",
+      title: "Hakku",
+      problem: "Navigating government scheme eligibility and citizen rights is difficult, especially when resources aren't Telugu-first or easy to understand.",
+      stack: "Python, deterministic rules engine, LLM explanation layer, Produck MCP, Vercel.",
+      decision: "<strong>Rules engine decides eligibility; LLM explains.</strong> Separating the decision logic from natural-language phrasing prevents hallucinated eligibility outcomes.",
+      tradeoff: "Submitted to Quackathon on 1 Jan 2027 (Team Potato). Public deployment has no MCP key configured, so no email sends from the public site.",
+      repo: "https://github.com/tejraghuveer/hakku",
+      demo: "https://hakku-topaz.vercel.app"
+    },
+    "speakprep": {
+      kicker: "03 · Voice AI Agent · Sarvam Year-End Hackathon",
+      title: "SpeakPrep",
+      img: "assets/speakprep.webp",
+      problem: "Most students prep silently — speaking concise answers aloud (including code-mixed speech) is a different skill.",
+      stack: "Python, FastAPI, Sarvam voice APIs (STT, LLM, TTS), browser audio capture.",
+      decision: "<strong>Demo + BYOK mode.</strong> No server API key is stored on the public deployment, so anyone can try it safely.",
+      tradeoff: "Final submission done 29 Dec 2026: 319 points, rank 205, results pending. Broader speaker/accent testing is next.",
+      repo: "https://github.com/tejraghuveer/interview-practice-voice-agent",
+      demo: "https://speakprep-interview-agent.vercel.app/"
+    },
+    "restroos": {
+      kicker: "04 · Full-Stack SaaS · Backend + CI",
+      title: "RestroOS",
+      problem: "Multi-tenant SaaS backends risk cross-tenant leaks when isolation depends only on application-level WHERE clauses.",
+      stack: "Python, FastAPI, PostgreSQL (RLS), SQLAlchemy, JWT, RBAC, React, TypeScript, GitHub Actions.",
+      decision: "<strong>Database-enforced tenant isolation</strong> via PostgreSQL row-level security driven by JWT tenant claims, tested with GitHub Actions CI.",
+      tradeoff: "More schema setup than basic CRUD, stronger isolation by design. Backend-focused codebase, not a commercial deployment with paying tenants.",
+      repo: "https://github.com/tejraghuveer/restroos"
+    },
+    "chat2study": {
+      kicker: "05 · Frontend / PWA",
+      title: "Chat2Study",
+      problem: "Useful explanations buried inside long AI chat threads are painful to revise from on a phone.",
+      stack: "React, TypeScript, Progressive Web App (PWA).",
+      decision: "<strong>Installable phone-first PWA</strong> focused on structured note hierarchy with zero backend hosting cost.",
+      tradeoff: "Parsing quality depends on pasted transcript formatting.",
+      repo: "https://github.com/tejraghuveer/chat2study"
+    },
+    "crisislens": {
+      kicker: "06 · MEDHA Hackathon Prototype",
+      title: "CrisisLens AI",
+      problem: "False claims spread faster than manual fact-checking during fast-moving crisis events.",
+      stack: "AI-assisted claim verification prototype built at the MEDHA hackathon.",
+      decision: "<strong>Fast first-pass signal</strong> shipped under hackathon constraints with transparent prototype labeling.",
+      tradeoff: "Not benchmarked against a labeled misinformation dataset, so no accuracy numbers are claimed.",
+      repo: "https://github.com/tejraghuveer/CrisisLens-AI"
+    }
+  };
 
-  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var els=document.querySelectorAll(".reveal");
-  if(reduced||!("IntersectionObserver" in window)){els.forEach(function(el){el.classList.add("in");});}
-  else{
-    var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);}});},{threshold:0.06});
-    els.forEach(function(el){io.observe(el);});
-  }
+  var modal = document.getElementById("case-modal");
+  var caseKicker = document.getElementById("case-kicker");
+  var caseTitle = document.getElementById("case-title");
+  var caseBody = document.getElementById("case-body");
+  var caseFoot = document.getElementById("case-foot");
+  var caseClose = document.getElementById("case-close");
+  var lastTrigger = null;
 
-  var bar=document.getElementById("progress");
-  function onScroll(){
-    var h=document.documentElement;
-    var max=h.scrollHeight-h.clientHeight;
-    bar.style.width=(max>0?(h.scrollTop/max)*100:0)+"%";
+  function addSec(label, html) {
+    var d = document.createElement("div");
+    d.className = "modal-sec";
+    var h = document.createElement("h4");
+    h.textContent = label;
+    var p = document.createElement("p");
+    p.innerHTML = html;
+    d.appendChild(h);
+    d.appendChild(p);
+    caseBody.appendChild(d);
   }
-  window.addEventListener("scroll",onScroll,{passive:true});onScroll();
-})();
-</script>
-<script>
-(function(){
-  "use strict";
-  var btn=document.getElementById("menu-btn"),panel=document.getElementById("menu-panel"),backdrop=document.getElementById("menu-backdrop");
-  var links=panel.querySelectorAll(".menu-list a");
-  var open=false;
-  function setOpen(next,focusBack){
-    open=next;
-    btn.setAttribute("aria-expanded",open?"true":"false");
-    btn.setAttribute("aria-label",open?"Close menu":"Open menu");
-    panel.classList.toggle("open",open);
-    backdrop.classList.toggle("open",open);
-    panel.setAttribute("aria-hidden",open?"false":"true");if(open){panel.removeAttribute("inert");}else{panel.setAttribute("inert","");}
-    document.documentElement.classList.toggle("menu-open",open);
-    if(window.__lenis){open?window.__lenis.stop():window.__lenis.start();}
-    if(open){links[0].focus();}
-    else if(focusBack){btn.focus();}
+  function openCase(id, trigger) {
+    var item = cases[id];
+    if (!item) return;
+    lastTrigger = trigger || null;
+    caseKicker.textContent = item.kicker;
+    caseTitle.textContent = item.title;
+    caseBody.textContent = "";
+    if (item.img) {
+      var wrap = document.createElement("div");
+      wrap.className = "modal-shot";
+      var im = document.createElement("img");
+      im.src = item.img;
+      im.alt = item.title + " visual preview";
+      wrap.appendChild(im);
+      caseBody.appendChild(wrap);
+    }
+    addSec("Problem", item.problem);
+    if (id === "studylens") {
+      var ragBox = document.createElement("div");
+      ragBox.className = "modal-rag";
+      ragBox.innerHTML = '<div class="modal-rag-tabs" role="tablist" aria-label="StudyLens refusal preview"><button type="button" role="tab" aria-selected="true" data-rag="in">In your notes</button><button type="button" role="tab" aria-selected="false" data-rag="out" tabindex="-1">Not in your notes</button></div><div class="modal-rag-q"></div><div class="modal-rag-a"></div>';
+      var qEl = ragBox.querySelector(".modal-rag-q");
+      var aEl = ragBox.querySelector(".modal-rag-a");
+      var rBtns = ragBox.querySelectorAll("button");
+      var rData = {
+        "in": { q: "“What do my DBMS notes say about normalisation?”", a: "Normalisation organises tables to reduce redundancy — your notes walk through 1NF to BCNF with an example schema.", c: "Source: DBMS-notes.pdf · page 42", w: false },
+        "out": { q: "“What will be in tomorrow's exam paper?”", a: "Not in your notes. I can only answer from the PDFs you've uploaded — and they don't cover that.", c: "No matching passage · answer refused", w: true }
+      };
+      function paintRag(k) {
+        var row = rData[k];
+        qEl.textContent = row.q;
+        aEl.textContent = row.a;
+        aEl.className = "modal-rag-a" + (row.w ? " refuse" : "");
+        var sp = document.createElement("span");
+        sp.className = "modal-rag-cite" + (row.w ? " warn" : "");
+        sp.textContent = row.c;
+        aEl.appendChild(sp);
+        rBtns.forEach(function(b) {
+          var on = b.getAttribute("data-rag") === k;
+          b.setAttribute("aria-selected", on ? "true" : "false");
+          b.tabIndex = on ? 0 : -1;
+        });
+      }
+      rBtns.forEach(function(b) { b.addEventListener("click", function() { paintRag(b.getAttribute("data-rag")); }); });
+      paintRag("in");
+      caseBody.appendChild(ragBox);
+    }
+    addSec("Stack", item.stack);
+    addSec("Key decision", item.decision);
+    addSec("Honest limits & status", item.tradeoff);
+    caseFoot.textContent = "";
+    if (item.demo) {
+      var ad = document.createElement("a");
+      ad.className = "btn primary";
+      ad.href = item.demo;
+      ad.target = "_blank";
+      ad.rel = "noopener";
+      ad.textContent = "Live Demo ↗";
+      caseFoot.appendChild(ad);
+    }
+    if (item.repo) {
+      var ar = document.createElement("a");
+      ar.className = item.demo ? "btn" : "btn primary";
+      ar.href = item.repo;
+      ar.target = "_blank";
+      ar.rel = "noopener";
+      ar.textContent = "View GitHub Repo ↗";
+      caseFoot.appendChild(ar);
+    }
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    document.documentElement.classList.add("modal-open");
+    if (window.__lenis) window.__lenis.stop();
+    caseClose.focus();
   }
-  btn.addEventListener("click",function(){setOpen(!open,true);});
-  backdrop.addEventListener("click",function(){setOpen(false,true);});
-  links.forEach(function(a){a.addEventListener("click",function(){setOpen(false,false);});});
-  document.addEventListener("keydown",function(e){
-    if(!open)return;
-    if(e.key==="Escape"){setOpen(false,true);}
-    else if(e.key==="Tab"){
-      var items=[btn].concat(Array.prototype.slice.call(links));
-      var first=items[0],last=items[items.length-1];
-      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
-      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+  function closeCase() {
+    if (!modal.classList.contains("open")) return;
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    document.documentElement.classList.remove("modal-open");
+    if (window.__lenis) window.__lenis.start();
+    if (lastTrigger) lastTrigger.focus();
+  }
+  document.querySelectorAll("[data-open-case]").forEach(function(el) {
+    el.addEventListener("click", function() { openCase(el.getAttribute("data-open-case"), el); });
+  });
+  caseClose.addEventListener("click", closeCase);
+  modal.addEventListener("click", function(e) { if (e.target === modal) closeCase(); });
+  document.addEventListener("keydown", function(e) {
+    if (!modal.classList.contains("open")) return;
+    if (e.key === "Escape") { closeCase(); return; }
+    if (e.key === "Tab") {
+      var f = modal.querySelectorAll('a[href], button:not([disabled])');
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
-  var homeLink=panel.querySelector('[data-menu="home"]');
-  function homeActive(){var top=window.scrollY<420;homeLink.classList.toggle("active",top);if(top){var a=panel.querySelector('[data-nav="about"]');if(a)a.classList.remove("active");}}
-  window.addEventListener("scroll",homeActive,{passive:true});homeActive();
+
+  /* Media / Creator tab toggle */
+  var mTabs = [document.getElementById("tab-recruiter"), document.getElementById("tab-creator")];
+  var mPanels = [document.getElementById("panel-recruiter"), document.getElementById("panel-creator")];
+  function setMedia(idx) {
+    mTabs.forEach(function(t, i) {
+      var on = i === idx;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      mPanels[i].hidden = !on;
+    });
+  }
+  mTabs.forEach(function(t, i) {
+    t.addEventListener("click", function() { setMedia(i); });
+    t.addEventListener("keydown", function(e) {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        var next = (i + 1) % mTabs.length;
+        setMedia(next);
+        mTabs[next].focus();
+      }
+    });
+  });
+
+  /* Copy email */
+  var copyBtn = document.getElementById("copy-email");
+  var copyNote = document.getElementById("copy-note");
+  copyBtn.addEventListener("click", function() {
+    var email = "tejmotipalli@gmail.com";
+    function done() {
+      copyNote.textContent = "✓ Copied — " + email;
+      copyBtn.textContent = "Copied ✓";
+      setTimeout(function() { copyBtn.textContent = "Copy email"; }, 2200);
+    }
+    function fail() { copyNote.textContent = "Email: " + email; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(done, fail);
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = email;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy") ? done() : fail(); } catch (err) { fail(); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* Mobile menu (Escape close + focus move + focus trap + focus return) */
+  var burger = document.getElementById("burger-btn");
+  var mMenu = document.getElementById("mobile-menu");
+  var mClose = document.getElementById("m-close");
+  var mLinks = Array.prototype.slice.call(mMenu.querySelectorAll("a"));
+  function setMobile(open, returnFocus) {
+    mMenu.classList.toggle("open", open);
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+    mMenu.setAttribute("aria-hidden", open ? "false" : "true");
+    if (open) { mMenu.removeAttribute("inert"); } else { mMenu.setAttribute("inert", ""); }
+    document.documentElement.classList.toggle("menu-open", open);
+    if (window.__lenis) { open ? window.__lenis.stop() : window.__lenis.start(); }
+    if (open) { mClose.focus(); }
+    else if (returnFocus) { burger.focus(); }
+  }
+  burger.addEventListener("click", function() { setMobile(true, false); });
+  mClose.addEventListener("click", function() { setMobile(false, true); });
+  mLinks.forEach(function(a) { a.addEventListener("click", function() { setMobile(false, false); }); });
+  document.addEventListener("keydown", function(e) {
+    if (!mMenu.classList.contains("open")) return;
+    if (e.key === "Escape") { setMobile(false, true); return; }
+    if (e.key === "Tab") {
+      var items = [mClose].concat(mLinks);
+      var first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.min.js" defer></script>
 <script>
-window.addEventListener("load",function(){
-  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if(reduced||!window.gsap)return;
+window.addEventListener("load", function() {
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced || !window.gsap) return;
   gsap.registerPlugin(ScrollTrigger);
-  if(window.Lenis){
-    var lenis=new Lenis({lerp:0.09,smoothWheel:true});window.__lenis=lenis;
-    lenis.on("scroll",ScrollTrigger.update);
-    gsap.ticker.add(function(t){lenis.raf(t*1000);});
+  if (window.Lenis) {
+    var lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+    window.__lenis = lenis;
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add(function(t) { lenis.raf(t * 1000); });
     gsap.ticker.lagSmoothing(0);
-    document.querySelectorAll('a[href^="#"]').forEach(function(a){
-      a.addEventListener("click",function(e){
-        var target=document.querySelector(a.getAttribute("href"));
-        if(target){e.preventDefault();lenis.scrollTo(target,{offset:-20});history.replaceState(null,"",a.getAttribute("href"));}
+    document.querySelectorAll('a[href^="#"]').forEach(function(a) {
+      a.addEventListener("click", function(e) {
+        var href = a.getAttribute("href");
+        if (!href || href === "#") return;
+        var target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          lenis.scrollTo(target, { offset: -20 });
+          history.replaceState(null, "", href);
+        }
       });
     });
   }
-  gsap.from(".rail-top, .rail h1, .rail .role, .rail .intro, .rail .meta, .rail-nav a, .rail-actions",{y:18,opacity:0,duration:0.7,stagger:0.06,ease:"power3.out",clearProps:"transform"});
-  document.querySelectorAll(".bento, .skills-grid, .stats").forEach(function(grid){
-    gsap.from(grid.children,{y:16,opacity:0,duration:0.55,stagger:0.07,ease:"power2.out",clearProps:"transform",
-      scrollTrigger:{trigger:grid,start:"top 88%",once:true}});
+  gsap.from(".stage-card", {
+    y: 12,
+    duration: 0.45,
+    stagger: 0.06,
+    ease: "power2.out",
+    clearProps: "transform",
+    scrollTrigger: { trigger: ".stage", start: "top 90%", once: true }
   });
-  document.querySelectorAll(".sec-head .rule").forEach(function(rule){
-    gsap.from(rule,{scaleX:0,transformOrigin:"left center",duration:0.9,ease:"power3.out",
-      scrollTrigger:{trigger:rule,start:"top 90%",once:true}});
+  gsap.utils.toArray(".reveal").forEach(function(el, i) {
+    gsap.from(el, {
+      y: 14,
+      duration: 0.48,
+      delay: (i % 2) * 0.04,
+      ease: "power2.out",
+      clearProps: "transform",
+      scrollTrigger: { trigger: el, start: "top 90%", once: true }
+    });
   });
-  gsap.from(".tl-item",{y:14,opacity:0,duration:0.5,stagger:0.08,ease:"power2.out",clearProps:"transform",
-    scrollTrigger:{trigger:".timeline",start:"top 85%",once:true}});
 });
 </script>
 </body>
