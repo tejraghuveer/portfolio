@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Monsoon Salon (Sample Demo) — Bilingual AI Enquiry Assistant Demo</title>
+<meta name="description" content="Sample demo website for a salon and bridal studio showing a bilingual Telugu (Roman) and English AI enquiry assistant for packages, prices, and bookings.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%233b1d2e'/><circle cx='16' cy='16' r='6' fill='none' stroke='%23d4af64' stroke-width='2.2'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fcf8f5;
+    --bg-alt: #f4ebe4;
+    --surface: #ffffff;
+    --ink: #26141e;
+    --ink-soft: #5c4250;
+    --ink-muted: #7a606e;
+    --line: #e5d8ce;
+    --brand: #3b1d2e;
+    --brand-2: #542841;
+    --rose: #9f4d62;
+    --gold: #c9a24b;
+    --gold-bright: #dfc073;
+    --gold-soft: #f7eed6;
+    --gold-ink: #6a4d12;
+    --wa: #15803d;
+    --err: #b91c1c;
+    --shadow-sm: 0 2px 8px rgba(59, 29, 46, 0.06);
+    --shadow-md: 0 12px 32px rgba(59, 29, 46, 0.11);
+    --shadow-lg: 0 24px 60px rgba(59, 29, 46, 0.20);
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--font-sans); font-size: 16px; line-height: 1.55;
+    -webkit-font-smoothing: antialiased; overflow-x: clip;
+  }
+  img, svg { display: block; max-width: 100%; }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2.5px solid var(--gold); outline-offset: 2px; }
+
+  .container { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+  @media (min-width: 768px) { .container { padding: 0 32px; } }
+
+  .sample-bar {
+    background: #27121e; color: rgba(255,255,255,0.92);
+    font-size: 0.78rem; font-weight: 500; padding: 8px 16px; text-align: center;
+  }
+  .sample-bar strong { color: var(--gold-bright); font-weight: 700; }
+  .sample-bar a { text-decoration: underline; text-underline-offset: 3px; margin-left: 6px; color: #fff; font-weight: 600; }
+
+  .site-header {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(252, 248, 245, 0.9);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; }
+  .brand-mark { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand-icon {
+    width: 38px; height: 38px; border-radius: 10px; flex: none;
+    background: var(--brand); color: var(--gold-bright); display: grid; place-items: center;
+  }
+  .brand-text { min-width: 0; }
+  .brand-text b {
+    display: block; font-size: 0.88rem; font-weight: 800; color: var(--brand);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .brand-text span {
+    display: block; font-size: 0.72rem; color: var(--ink-muted); font-weight: 600;
+    letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .nav-links { display: none; align-items: center; gap: 24px; font-size: 0.9rem; font-weight: 600; color: var(--ink-soft); }
+  .nav-links a:hover { color: var(--brand); }
+  @media (min-width: 860px) { .nav-links { display: flex; } }
+  .nav-cta {
+    min-height: 44px; padding: 0 16px; border-radius: 999px; border: none;
+    background: var(--brand); color: #fff; font-size: 0.86rem; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; flex: none;
+  }
+  .nav-cta:hover { background: var(--brand-2); }
+
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative; padding: 40px 0 56px;
+    background: linear-gradient(155deg, #2d1422 0%, #3b1d2e 55%, #5b2840 100%);
+    color: #fff; overflow: hidden;
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(120deg, rgba(201,162,75,0.08) 1px, transparent 1px),
+      linear-gradient(-120deg, rgba(201,162,75,0.05) 1px, transparent 1px);
+    background-size: 48px 48px; pointer-events: none;
+  }
+  .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; align-items: center; }
+  @media (min-width: 900px) {
+    .hero { padding: 68px 0 80px; }
+    .hero-grid { grid-template-columns: 1.15fr 0.85fr; gap: 48px; }
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 12px; border-radius: 999px;
+    background: rgba(201, 162, 75, 0.16); border: 1px solid rgba(201, 162, 75, 0.4);
+    color: #f3dfb0; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold-bright); }
+  .hero h1 {
+    font-family: var(--font-display); font-weight: 600;
+    font-size: clamp(2.3rem, 5.8vw, 3.8rem); line-height: 1.03; letter-spacing: -0.01em;
+    margin: 18px 0 16px; color: #fff;
+  }
+  .hero h1 em { font-style: italic; color: var(--gold-bright); }
+  .hero-sub { color: rgba(255,255,255,0.84); font-size: 1.02rem; line-height: 1.6; max-width: 540px; margin: 0 0 26px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    min-height: 48px; padding: 0 20px; border-radius: 12px;
+    font-size: 0.94rem; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    border: 1.5px solid transparent; transition: transform 0.2s, background 0.2s;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-gold { background: var(--gold-bright); color: #24130a; }
+  .btn-gold:hover { background: #e8cc88; }
+  .btn-ghost-light { background: rgba(255,255,255,0.09); border-color: rgba(255,255,255,0.26); color: #fff; }
+  .btn-ghost-light:hover { background: rgba(255,255,255,0.16); }
+  .btn-wa { background: #15803d; color: #fff; }
+  .btn-wa:hover { background: #166534; }
+  .btn-brand { background: var(--brand); color: #fff; }
+  .btn-brand:hover { background: var(--brand-2); }
+  .btn-outline { background: transparent; border-color: var(--line); color: var(--brand); }
+  .btn-outline:hover { border-color: var(--brand); }
+  .hero-meta {
+    display: flex; flex-wrap: wrap; gap: 18px; margin-top: 24px;
+    padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.14);
+    font-size: 0.84rem; color: rgba(255,255,255,0.8);
+  }
+  .hero-meta span { display: inline-flex; align-items: center; gap: 7px; }
+
+  .hero-grid > *, .owner-wrap > *, .visit-card > *, .grid-4 > *, .grid-3 > * { min-width: 0; }
+  .hc-bubble { word-break: break-word; overflow-wrap: anywhere; }
+  .hc-foot { flex-wrap: wrap; }
+  @media (min-width: 640px) { .hc-foot { flex-wrap: nowrap; } }
+  @media (max-width: 480px) {
+    .nav-cta { padding: 0 12px; font-size: 0.8rem; }
+    .hero-actions .btn { padding: 0 15px; font-size: 0.88rem; }
+    .chat-fab { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); min-height: 50px; padding: 0 16px 0 13px; font-size: 0.86rem; }
+  }
+  .hero-card {
+    background: rgba(255,255,255,0.08); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(223, 192, 115, 0.28); border-radius: var(--radius-lg); padding: 20px;
+    box-shadow: 0 24px 60px rgba(24, 9, 18, 0.38);
+  }
+  .hc-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.14); margin-bottom: 14px;
+  }
+  .hc-label { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gold-bright); font-weight: 700; }
+  .hc-badge { font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.15); color: #fff; }
+  .hc-chat { display: grid; gap: 10px; }
+  .hc-bubble { padding: 11px 14px; border-radius: 14px; font-size: 0.88rem; line-height: 1.45; max-width: 90%; }
+  .hc-bubble.q { background: rgba(201, 162, 75, 0.22); border: 1px solid rgba(223, 192, 115, 0.42); color: #fff; justify-self: end; border-bottom-right-radius: 4px; }
+  .hc-bubble.a { background: rgba(255,255,255,0.97); color: var(--ink); justify-self: start; border-bottom-left-radius: 4px; }
+  .hc-bubble.a strong { color: var(--brand); }
+  .hc-foot {
+    margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.14);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .hc-foot p { margin: 0; font-size: 0.8rem; color: rgba(255,255,255,0.82); }
+  .hc-try {
+    min-height: 44px; padding: 0 14px; border-radius: 10px; border: none;
+    background: var(--gold-bright); color: #24130a; font-size: 0.84rem; font-weight: 700; white-space: nowrap;
+  }
+
+  /* ---------- sections ---------- */
+  section.block { padding: 64px 0; }
+  @media (min-width: 768px) { section.block { padding: 84px 0; } }
+  .block-alt { background: var(--bg-alt); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .section-head { max-width: 640px; margin-bottom: 36px; }
+  .section-kicker {
+    font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--rose); margin: 0 0 8px;
+  }
+  .section-head h2 {
+    font-family: var(--font-display); font-weight: 600;
+    font-size: clamp(1.9rem, 4vw, 2.75rem); line-height: 1.08;
+    color: var(--brand); margin: 0 0 10px;
+  }
+  .section-head p { margin: 0; color: var(--ink-soft); font-size: 0.98rem; }
+
+  .grid-4 { display: grid; gap: 18px; grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .grid-4 { grid-template-columns: repeat(4, 1fr); } }
+
+  .pkg-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md);
+    padding: 22px; display: flex; flex-direction: column; gap: 12px;
+    box-shadow: var(--shadow-sm); transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .pkg-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+  .pkg-card.featured { border-color: var(--gold); background: linear-gradient(180deg, #fffdf9 0%, #ffffff 100%); }
+  .pc-tag {
+    align-self: flex-start; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 999px; background: var(--gold-soft); color: var(--gold-ink);
+  }
+  .pkg-card h3 { margin: 0; font-size: 1.12rem; font-weight: 800; color: var(--brand); line-height: 1.25; }
+  .pkg-card p { margin: 0; font-size: 0.89rem; color: var(--ink-soft); }
+  .pc-time { font-size: 0.82rem; color: var(--ink-soft); }
+  .pc-price {
+    margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line);
+    display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+  }
+  .pc-price strong { font-size: 1.28rem; font-weight: 800; color: var(--brand); font-variant-numeric: tabular-nums; }
+  .pc-price span { font-size: 0.8rem; color: var(--ink-muted); font-weight: 600; }
+  .pc-ask {
+    min-height: 44px; width: 100%; border-radius: 10px; border: 1.5px solid var(--line);
+    background: var(--bg); color: var(--brand); font-size: 0.86rem; font-weight: 700;
+  }
+  .pc-ask:hover { background: var(--brand); border-color: var(--brand); color: #fff; }
+
+  .grid-3 { display: grid; gap: 20px; grid-template-columns: 1fr; }
+  @media (min-width: 768px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+  .feature-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 24px; box-shadow: var(--shadow-sm); }
+  .feat-icon { width: 44px; height: 44px; border-radius: 12px; margin-bottom: 14px; background: var(--gold-soft); color: var(--brand); display: grid; place-items: center; }
+  .feature-card h3 { margin: 0 0 6px; font-size: 1.04rem; font-weight: 800; color: var(--brand); }
+  .feature-card p { margin: 0; font-size: 0.9rem; color: var(--ink-soft); }
+
+  .owner-wrap { display: grid; gap: 28px; align-items: center; }
+  @media (min-width: 900px) { .owner-wrap { grid-template-columns: 0.92fr 1.08fr; gap: 44px; } }
+  .owner-panel {
+    background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--radius-lg);
+    padding: 22px; box-shadow: var(--shadow-md); transition: border-color 0.35s, box-shadow 0.35s;
+  }
+  .owner-panel.highlight {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 5px rgba(201, 162, 75, 0.24), var(--shadow-lg);
+  }
+  .owner-empty { border: 1.5px dashed var(--line); border-radius: var(--radius-md); padding: 28px 20px; text-align: center; color: var(--ink-soft); }
+  .owner-empty strong { display: block; color: var(--brand); margin-bottom: 6px; font-size: 1rem; }
+  .owner-empty p { margin: 0 0 16px; font-size: 0.9rem; }
+  .owner-notif { display: none; }
+  .owner-notif.show { display: block; }
+  .on-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 12px 16px; border-radius: 12px; background: var(--brand); color: #fff; margin-bottom: 16px;
+  }
+  .on-head-left { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 0.92rem; }
+  .on-pulse { width: 9px; height: 9px; border-radius: 50%; background: var(--gold-bright); box-shadow: 0 0 0 4px rgba(223,192,115,0.3); }
+  .on-head time { font-size: 0.78rem; color: rgba(255,255,255,0.8); }
+  .on-grid { display: grid; gap: 10px; }
+  .on-row {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 14px;
+    padding: 10px 12px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); font-size: 0.9rem;
+  }
+  .on-row span { color: var(--ink-muted); font-weight: 600; flex: none; }
+  .on-row strong { color: var(--ink); font-weight: 700; text-align: right; word-break: break-word; }
+  .on-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+  @media (max-width: 420px) { .on-actions { grid-template-columns: 1fr; } }
+
+  .visit-card {
+    background: var(--brand); color: #fff; border-radius: var(--radius-lg); padding: 28px;
+    display: grid; gap: 22px; box-shadow: var(--shadow-md);
+  }
+  @media (min-width: 768px) { .visit-card { grid-template-columns: 1.2fr 0.8fr; align-items: center; padding: 40px; } }
+  .visit-card h2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.75rem, 3.2vw, 2.35rem); margin: 0 0 8px; line-height: 1.1; }
+  .visit-card p { margin: 0; color: rgba(255,255,255,0.84); font-size: 0.95rem; }
+  .visit-info { display: grid; gap: 10px; font-size: 0.92rem; color: rgba(255,255,255,0.92); }
+
+  footer.site-footer {
+    background: #23101b; color: rgba(255,255,255,0.78);
+    padding: 36px 0 calc(96px + env(safe-area-inset-bottom, 0px)); font-size: 0.86rem;
+  }
+  .footer-inner { display: grid; gap: 16px; }
+  .footer-note {
+    padding: 16px 18px; border-radius: 12px;
+    background: rgba(201, 162, 75, 0.1); border: 1px solid rgba(201, 162, 75, 0.3);
+    color: rgba(255,255,255,0.9); line-height: 1.55;
+  }
+  .footer-note strong { color: var(--gold-bright); }
+  .footer-bottom {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+    padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .footer-bottom a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ---------- floating assistant ---------- */
+  .chat-fab {
+    position: fixed; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    z-index: 60; min-height: 56px; padding: 0 20px 0 16px; border-radius: 999px; border: none;
+    background: var(--brand); color: #fff; box-shadow: 0 14px 36px rgba(59, 29, 46, 0.38);
+    display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.92rem;
+  }
+  .chat-fab:hover { background: var(--brand-2); }
+  .chat-fab .fab-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--gold-bright); box-shadow: 0 0 0 4px rgba(223,192,115,0.3); }
+  .chat-backdrop {
+    position: fixed; inset: 0; z-index: 69; background: rgba(35, 16, 27, 0.45);
+    backdrop-filter: blur(3px); opacity: 0; pointer-events: none; transition: opacity 0.25s;
+  }
+  .chat-backdrop.open { opacity: 1; pointer-events: auto; }
+  .chat-panel {
+    position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    z-index: 70; width: min(410px, calc(100vw - 24px)); height: min(640px, calc(100dvh - 32px));
+    background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
+    box-shadow: var(--shadow-lg); display: flex; flex-direction: column; overflow: hidden;
+    transform: translateY(20px) scale(0.97); opacity: 0; pointer-events: none;
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+  }
+  .chat-panel.open { transform: translateY(0) scale(1); opacity: 1; pointer-events: auto; }
+  @media (max-width: 480px) {
+    .chat-panel { right: 8px; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); width: calc(100vw - 16px); height: calc(100dvh - 16px); border-radius: 18px; }
+  }
+  .cp-head { background: var(--brand); color: #fff; padding: 14px 16px; display: flex; align-items: center; gap: 11px; flex: none; }
+  .cp-avatar { width: 40px; height: 40px; border-radius: 12px; flex: none; background: rgba(223,192,115,0.2); color: var(--gold-bright); display: grid; place-items: center; }
+  .cp-who { min-width: 0; flex: 1; }
+  .cp-who b { display: block; font-size: 0.94rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cp-who span { font-size: 0.76rem; color: rgba(255,255,255,0.82); display: flex; align-items: center; gap: 6px; }
+  .cp-who i { width: 7px; height: 7px; border-radius: 50%; background: var(--gold-bright); display: inline-block; }
+  .cp-close { width: 44px; height: 44px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.22); background: transparent; color: #fff; display: grid; place-items: center; flex: none; }
+  .cp-body { flex: 1; overflow-y: auto; padding: 16px 14px; background: var(--bg); display: flex; flex-direction: column; gap: 10px; }
+  .msg {
+    max-width: 88%; padding: 11px 14px 8px; border-radius: 16px;
+    font-size: 0.9rem; line-height: 1.48; white-space: pre-line; word-wrap: break-word;
+    box-shadow: var(--shadow-sm); animation: msgIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .msg.bot { align-self: flex-start; background: var(--surface); border: 1px solid var(--line); border-bottom-left-radius: 4px; color: var(--ink); }
+  .msg.user { align-self: flex-end; background: var(--brand); color: #fff; border-bottom-right-radius: 4px; }
+  .msg .mtime { display: block; text-align: right; font-size: 0.68rem; margin-top: 4px; opacity: 0.65; }
+  .msg-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .msg-actions button, .msg-actions a {
+    min-height: 40px; padding: 0 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+    border: 1px solid var(--line); background: var(--bg); color: var(--brand); display: inline-flex; align-items: center;
+  }
+  .msg-actions button.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .msg-actions a.wa-mini { background: #15803d; border-color: #15803d; color: #fff; }
+
+  .lead-inline {
+    align-self: stretch; background: var(--surface); border: 1.5px solid var(--gold);
+    border-radius: 16px; padding: 14px; box-shadow: var(--shadow-sm); display: grid; gap: 9px; animation: msgIn 0.26s ease both;
+  }
+  .lead-inline b { font-size: 0.88rem; color: var(--brand); }
+  .lead-inline p { margin: 0; font-size: 0.79rem; color: var(--ink-soft); }
+  .lead-inline input { min-height: 44px; width: 100%; padding: 0 12px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--bg); font-size: 0.92rem; }
+  .lead-err { margin: 0; font-size: 0.78rem; font-weight: 600; color: var(--err); display: none; }
+  .lead-inline button[type="submit"] { min-height: 44px; border: none; border-radius: 10px; background: var(--brand); color: #fff; font-weight: 700; font-size: 0.9rem; }
+  .lead-inline.done { border-color: #15803d; background: #f0fdf4; }
+
+  .typing { align-self: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; border-bottom-left-radius: 4px; padding: 12px 14px; display: inline-flex; gap: 5px; }
+  .typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--ink-muted); animation: blink 1s infinite; }
+  .typing i:nth-child(2) { animation-delay: 0.16s; }
+  .typing i:nth-child(3) { animation-delay: 0.32s; }
+  @keyframes blink { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.95; } }
+  @keyframes msgIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .cp-chips { display: flex; gap: 7px; overflow-x: auto; padding: 10px 12px 6px; background: var(--surface); border-top: 1px solid var(--line); flex: none; scrollbar-width: none; }
+  .cp-chips::-webkit-scrollbar { display: none; }
+  .cp-chips button { flex: none; min-height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--brand); font-size: 0.8rem; font-weight: 600; white-space: nowrap; }
+  .cp-form { display: flex; gap: 8px; padding: 8px 12px 12px; background: var(--surface); flex: none; }
+  .cp-form input { flex: 1; min-width: 0; min-height: 46px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--bg); font-size: 0.94rem; }
+  .cp-form button { width: 46px; height: 46px; flex: none; border-radius: 50%; border: none; background: var(--brand); color: #fff; display: grid; place-items: center; }
+
+  .toast {
+    position: fixed; left: 50%; top: 18px; transform: translateX(-50%) translateY(-16px);
+    z-index: 90; background: var(--brand); color: #fff; padding: 12px 18px;
+    border-radius: 12px; font-size: 0.88rem; font-weight: 600; box-shadow: var(--shadow-lg);
+    border: 1px solid rgba(223, 192, 115, 0.45);
+    opacity: 0; pointer-events: none; transition: opacity 0.24s, transform 0.24s; max-width: calc(100vw - 24px); text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="sample-bar">
+  <strong>Sample demo prepared for Monsoon Salon</strong> — Prices and packages on this page are sample data, not Monsoon Salon's actual prices.
+  <a href="https://tejraghuveer.dpdns.org" target="_blank" rel="noopener">tejraghuveer.dpdns.org</a>
+</div>
+
+<header class="site-header">
+  <div class="container nav-inner">
+    <a href="#top" class="brand-mark" aria-label="Monsoon Salon Home">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+      </div>
+      <div class="brand-text">
+        <b>Monsoon Salon</b>
+        <span>Sample Demo</span>
+      </div>
+    </a>
+    <nav class="nav-links" aria-label="Section navigation">
+      <a href="#packages">Services</a>
+      <a href="#why-us">Why Us</a>
+      <a href="#owner-view">Owner View</a>
+      <a href="#visit">Timings</a>
+    </nav>
+    <button type="button" class="nav-cta" data-open-chat>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      Ask Assistant
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Sample Salon Website + AI Assistant</div>
+        <h1>Never miss a booking enquiry, even when you're <em>busy</em></h1>
+        <p class="hero-sub">While you are with a client, customers message about bridal packages, haircut prices, keratin treatments, or open timings. This bilingual assistant replies instantly in English or Roman Telugu and captures their booking details.</p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-gold" data-open-chat>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Ask Assistant
+          </button>
+          <a href="tel:+919000000000" class="btn btn-ghost-light" data-sample-link="Call">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Call
+          </a>
+          <a href="https://wa.me/919000000000?text=Hi%2C%20I%20would%20like%20to%20enquire%20about%20bridal%20or%20salon%20services." target="_blank" rel="noopener" class="btn btn-wa" data-sample-link="WhatsApp">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            WhatsApp
+          </a>
+        </div>
+        <div class="hero-meta">
+          <span>Tue–Sun · 10:00 AM – 8:30 PM</span>
+          <span>Bridal, Hair &amp; Skincare (Sample)</span>
+        </div>
+      </div>
+
+      <div class="hero-card" aria-label="Example salon chat preview">
+        <div class="hc-top">
+          <span class="hc-label">Live Preview</span>
+          <span class="hc-badge">Telugu + English</span>
+        </div>
+        <div class="hc-chat">
+          <div class="hc-bubble q">Bridal makeup package price entha?</div>
+          <div class="hc-bubble a">
+            <strong>Sample Bridal Package:</strong> Rs 15,000 onwards (includes HD makeup, hair styling &amp; saree draping).<br>
+            Date block cheyyadaniki mee peru + phone number ivvandi.
+          </div>
+        </div>
+        <div class="hc-foot">
+          <p>Tap to ask about haircut, keratin, facials, or booking.</p>
+          <button type="button" class="hc-try" data-open-chat="Bridal package price entha?">Try it</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="packages">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="section-kicker">Services &amp; Packages (Sample)</p>
+        <h2>Transparent sample rates for bridal and studio services</h2>
+        <p>Final quotes depend on hair length, skin requirements, and event date. Ask the assistant anytime in English or Roman Telugu.</p>
+      </div>
+      <div class="grid-4">
+        <article class="pkg-card featured reveal">
+          <span class="pc-tag">Signature Bridal</span>
+          <h3>Bridal Makeup Package</h3>
+          <p>HD bridal makeup, traditional hair styling, saree draping, and pre-event consultation.</p>
+          <div class="pc-time">Duration: ~3.5 hours (by booking)</div>
+          <div class="pc-price"><strong>₹15,000</strong><span>onwards (sample)</span></div>
+          <button type="button" class="pc-ask" data-open-chat="Bridal package price entha?">Enquire &amp; Book</button>
+        </article>
+
+        <article class="pkg-card reveal">
+          <span class="pc-tag">Haircut</span>
+          <h3>Precision Cut &amp; Styling</h3>
+          <p>Hair wash, consultation, customized haircut, and blow-dry finish.</p>
+          <div class="pc-time">Duration: 45–60 mins</div>
+          <div class="pc-price"><strong>₹650</strong><span>onwards (sample)</span></div>
+          <button type="button" class="pc-ask" data-open-chat="Haircut price entha?">Enquire &amp; Book</button>
+        </article>
+
+        <article class="pkg-card reveal">
+          <span class="pc-tag">Hair Treatment</span>
+          <h3>Keratin Smoothing</h3>
+          <p>Frizz-control protein treatment tailored to hair texture and length.</p>
+          <div class="pc-time">Duration: 2.5–3 hours</div>
+          <div class="pc-price"><strong>₹4,500</strong><span>onwards (sample)</span></div>
+          <button type="button" class="pc-ask" data-open-chat="Keratin treatment cost and timings?">Enquire &amp; Book</button>
+        </article>
+
+        <article class="pkg-card reveal">
+          <span class="pc-tag">Skincare</span>
+          <h3>Hydra &amp; Glow Facial</h3>
+          <p>Deep cleanse, gentle exfoliation, hydration mask, and relaxing facial massage.</p>
+          <div class="pc-time">Duration: 60–75 mins</div>
+          <div class="pc-price"><strong>₹1,800</strong><span>sample price</span></div>
+          <button type="button" class="pc-ask" data-open-chat="Facial price entha?">Enquire &amp; Book</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block block-alt" id="why-us">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="section-kicker">Why Studios Use This</p>
+        <h2>Answers bridal and walk-in questions while your hands are full</h2>
+        <p>Turns late-night price enquiries into organized callback leads ready for your studio manager.</p>
+      </div>
+      <div class="grid-3">
+        <div class="feature-card reveal">
+          <div class="feat-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8l6 6"/><path d="M4 14l6-6 2-3"/><path d="M2 5h12"/><path d="M22 22l-5-10-5 10"/><path d="M14 18h6"/></svg>
+          </div>
+          <h3>English &amp; Roman Telugu</h3>
+          <p>Responds warmly in the customer's language with your approved rates and studio timings.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feat-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>No made-up discounts</h3>
+          <p>Never promises unapproved deals or unavailable slots. Unknown requests hand off cleanly to Call or WhatsApp.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feat-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10"/><path d="M7 12h6"/><path d="M7 16h4"/></svg>
+          </div>
+          <h3>Instant owner lead card</h3>
+          <p>Captures name, validated 10-digit mobile number, and exact service enquiry inside the chat flow.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="owner-view">
+    <div class="container owner-wrap">
+      <div class="reveal">
+        <p class="section-kicker">Owner View (On-Page Demo)</p>
+        <h2 style="font-family:var(--font-display);font-weight:600;font-size:clamp(1.85rem,3.6vw,2.6rem);line-height:1.1;color:var(--brand);margin:0 0 12px;">Watch the booking enquiry appear live</h2>
+        <p style="color:var(--ink-soft);margin:0 0 20px;">Open the assistant, ask about bridal packages, haircut, or keratin pricing, then submit a sample name and 10-digit number inside chat. The owner notification card pops up right here.</p>
+        <button type="button" class="btn btn-brand" data-open-chat="Book appointment">Try Booking Flow</button>
+      </div>
+
+      <div class="owner-panel reveal" id="owner-panel" aria-live="polite">
+        <div class="owner-empty" id="owner-empty">
+          <strong>Waiting for a sample booking enquiry</strong>
+          <p>Ask a question in the assistant and enter a sample name + 10-digit phone number to see the studio owner card.</p>
+          <button type="button" class="btn btn-outline" data-open-chat>Open Assistant</button>
+        </div>
+        <div class="owner-notif" id="owner-notif">
+          <div class="on-head">
+            <div class="on-head-left"><span class="on-pulse" aria-hidden="true"></span><span>New enquiry received</span></div>
+            <time id="owner-time">Today</time>
+          </div>
+          <div class="on-grid">
+            <div class="on-row"><span>Business</span><strong>Monsoon Salon</strong></div>
+            <div class="on-row"><span>Client Name</span><strong id="owner-name">—</strong></div>
+            <div class="on-row"><span>Phone</span><strong id="owner-phone">—</strong></div>
+            <div class="on-row"><span>Question asked</span><strong id="owner-question">—</strong></div>
+            <div class="on-row"><span>Channel</span><strong>On-page demo view</strong></div>
+          </div>
+          <div class="on-actions">
+            <button type="button" class="btn btn-brand" data-sample-btn>Call Client (Sample)</button>
+            <button type="button" class="btn btn-wa" data-sample-btn>WhatsApp (Sample)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="visit" style="padding-top:16px;">
+    <div class="container">
+      <div class="visit-card reveal">
+        <div>
+          <h2>Studio timings &amp; sample location</h2>
+          <p>Advance booking is recommended for weekends and bridal dates. Tap Ask Assistant for instant sample rates.</p>
+        </div>
+        <div class="visit-info">
+          <div>Sample Address: 1st Floor, Sample Plaza, Rajahmundry (demo only)</div>
+          <div>Timings: Tuesday to Sunday · 10:00 AM – 8:30 PM (Monday closed)</div>
+          <div>Sample Phone: +91 90000 00000</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-note">
+      <strong>Sample disclaimer:</strong> This is a sample demo prepared for Monsoon Salon. All prices, packages, timings, addresses, and phone numbers are sample data only. The Owner View card appears on this page only — no WhatsApp API auto-notification is configured, and nothing you type is stored or sent anywhere.
+    </div>
+    <div class="footer-bottom">
+      <span>Demo by Tej · Rajahmundry</span>
+      <a href="https://tejraghuveer.dpdns.org" target="_blank" rel="noopener">Back to tejraghuveer.dpdns.org</a>
+    </div>
+  </div>
+</footer>
+
+<button type="button" class="chat-fab" id="chat-fab" aria-label="Open salon enquiry assistant">
+  <span class="fab-dot" aria-hidden="true"></span>
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  <span>Ask Assistant</span>
+</button>
+
+<div class="chat-backdrop" id="chat-backdrop"></div>
+
+<section class="chat-panel" id="chat-panel" role="dialog" aria-modal="true" aria-labelledby="cp-title">
+  <header class="cp-head">
+    <div class="cp-avatar" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+    </div>
+    <div class="cp-who">
+      <b id="cp-title">Studio Booking Assistant</b>
+      <span><i></i>Sample demo · EN &amp; Roman Telugu</span>
+    </div>
+    <button type="button" class="cp-close" id="cp-close" aria-label="Close assistant">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </header>
+  <div class="cp-body" id="chat-body" aria-live="polite"></div>
+  <div class="cp-chips" id="chat-chips" aria-label="Quick questions"></div>
+  <form class="cp-form" id="chat-form">
+    <input type="text" id="chat-input" autocomplete="off" enterkeyhint="send" placeholder="Ask bridal, haircut, timings..." aria-label="Type your question">
+    <button type="submit" aria-label="Send message">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </button>
+  </form>
+</section>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
+<script>
+"use strict";
+(function () {
+  var BIZ = {
+    waUrl: "https://wa.me/919000000000?text=Hi%2C%20I%20want%20to%20enquire%20about%20salon%20services%20(sample%20demo).",
+    telUrl: "tel:+919000000000",
+    greet: "Namaste! Welcome to Monsoon Salon (Sample Demo). Prices shown are sample prices.\nAsk about bridal packages, haircut, keratin, facial prices, timings, or location — in English or Roman Telugu.",
+    answers: {
+      fees: {
+        en: "Sample service prices (demo):\n- Bridal Makeup Package: Rs 15,000 onwards\n- Haircut & Styling: Rs 650 onwards\n- Keratin Smoothing: Rs 4,500 onwards\n- Hydra & Glow Facial: Rs 1,800\n\nExact quote depends on hair length and event requirements. Share your details below to book.",
+        te: "Sample service prices andi (demo rates):\n- Bridal Makeup Package: Rs 15,000 nunchi\n- Haircut & Styling: Rs 650 nunchi\n- Keratin Smoothing: Rs 4,500 nunchi\n- Hydra & Glow Facial: Rs 1,800\n\nExact quote hair length & service meedha depend avuthundhi. Booking kosam kindha details ivvandi."
+      },
+      timings: {
+        en: "Sample studio timings:\n- Tuesday to Sunday: 10:00 AM to 8:30 PM\n- Monday: Closed\n\nAdvance booking is suggested for weekends and bridal dates.",
+        te: "Sample studio timings andi:\n- Tuesday nunchi Sunday varaku: 10:00 AM – 8:30 PM\n- Monday: Holiday."
+      },
+      location: {
+        en: "Sample location: 1st Floor, Sample Plaza, Rajahmundry (demo address only).\n\nIn a real setup, this sends your exact studio address and Google Maps pin.",
+        te: "Sample location andi: 1st Floor, Sample Plaza, Rajahmundry (idhi demo address matrame).\n\nReal setup lo mee exact studio address + Google Maps link vasthundhi."
+      },
+      services: {
+        en: "Sample studio services:\n- Bridal Makeup & Saree Draping\n- Haircut & Blow-dry Styling\n- Keratin Smoothing Treatment\n- Hydra & Glow Facials\n\nWhich service would you like to book?",
+        te: "Sample services andi:\n- Bridal Makeup & Saree Draping\n- Haircut & Blow-dry Styling\n- Keratin Smoothing Treatment\n- Hydra & Glow Facials\n\nMeeku ye service kavali andi?"
+      },
+      booking: {
+        en: "Happy to help block a sample appointment slot. Please share your name and 10-digit mobile number right here.",
+        te: "Tapakunda andi! Appointment request kosam kindha mee peru, 10-digit mobile number ivvandi."
+      },
+      offers: {
+        en: "Sample offer (demo): Bridal trial consultation is available by prior booking. In a real setup, only offers you approve are shown.",
+        te: "Sample offer andi (demo): Prior booking tho bridal consultation available. Real setup lo meeru approve chesina offers matrame chupisthundhi."
+      }
+    },
+    unknown: {
+      en: "I don't have that exact detail in my approved studio list, so I won't guess. Please call or WhatsApp the studio directly.",
+      te: "Sorry andi, aa exact vishayam naa approved list lo ledhu, guess cheyyanu. Direct ga studio ki call leda WhatsApp cheyyandi."
+    },
+    chips: [
+      "Bridal price entha?",
+      "Timings?",
+      "Location ekkada?",
+      "Book appointment",
+      "Home service undha?"
+    ]
+  };
+
+  var TEL_WORDS = ["entha", "enti", "eppudu", "ekkada", "undha", "undi", "cheppandi", "kavali", "meeru", "mee ", "andi", "emi ", "em ", "gurinchi", "ledha", "avuthundha", "chestharu", "ivvandi", "namaste", "cheyyali"];
+  var panel = document.getElementById("chat-panel");
+  var backdrop = document.getElementById("chat-backdrop");
+  var body = document.getElementById("chat-body");
+  var chipsEl = document.getElementById("chat-chips");
+  var input = document.getElementById("chat-input");
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null, initialized = false, lastQuestion = "Studio booking enquiry", lastLang = "en", leadShown = false;
+
+  function toast(msg) {
+    toastEl.textContent = msg; toastEl.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 3400);
+  }
+  function nowTime() {
+    var d = new Date(), h = d.getHours(), m = d.getMinutes(), ap = h >= 12 ? "PM" : "AM";
+    h = h % 12 || 12; return h + ":" + (m < 10 ? "0" : "") + m + " " + ap;
+  }
+  function prefersReduced() { return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
+  function scrollBottom() { body.scrollTop = body.scrollHeight; }
+  function detectLang(q) {
+    var s = " " + q.toLowerCase() + " ";
+    for (var i = 0; i < TEL_WORDS.length; i++) if (s.indexOf(TEL_WORDS[i]) !== -1) return "te";
+    return "en";
+  }
+  function hasAny(s, words) {
+    for (var i = 0; i < words.length; i++) if (s.indexOf(words[i]) !== -1) return true;
+    return false;
+  }
+  function detectIntent(q) {
+    var s = q.toLowerCase();
+    if (hasAny(s, ["home service", "intiki", "home visit", "travel", "outstation", "mehndi", "tattoo", "piercing"])) return "unknown";
+    if (hasAny(s, ["offer", "discount", "trial"])) return "offers";
+    if (hasAny(s, ["book", "appointment", "slot", "date", "reserve"])) return "booking";
+    if (hasAny(s, ["fee", "price", "cost", "charge", "rate", "entha", "amount", "bridal", "haircut", "keratin", "facial"])) return "fees";
+    if (hasAny(s, ["timing", "time", "open", "close", "eppudu", "monday", "sunday", "hours"])) return "timings";
+    if (hasAny(s, ["location", "address", "ekkada", "where", "map", "route"])) return "location";
+    if (hasAny(s, ["service", "package", "menu", "emi unnayi"])) return "services";
+    if (hasAny(s, ["hi", "hello", "hey", "namaste"])) return "greet";
+    return "unknown";
+  }
+  function addMessage(text, who, actions) {
+    var el = document.createElement("div"); el.className = "msg " + who; el.appendChild(document.createTextNode(text));
+    if (actions && actions.length) {
+      var row = document.createElement("div"); row.className = "msg-actions";
+      actions.forEach(function (a) {
+        var node = a.href ? document.createElement("a") : document.createElement("button");
+        if (a.href) { node.href = a.href; if (a.target) { node.target = a.target; node.rel = "noopener"; } node.addEventListener("click", function () { toast("Sample contact action — demo number only."); }); }
+        else { node.type = "button"; node.addEventListener("click", a.onClick); }
+        if (a.cls) node.className = a.cls;
+        node.textContent = a.label; row.appendChild(node);
+      });
+      el.appendChild(row);
+    }
+    var tm = document.createElement("span"); tm.className = "mtime"; tm.textContent = nowTime(); el.appendChild(tm);
+    body.appendChild(el); scrollBottom();
+  }
+  function appendLeadCard() {
+    if (leadShown) return; leadShown = true;
+    var form = document.createElement("form"); form.className = "lead-inline"; form.noValidate = true;
+    form.innerHTML =
+      "<b>" + (lastLang === "te" ? "Booking enquiry (Sample)" : "Share details for a booking callback (Sample)") + "</b>" +
+      "<p>" + (lastLang === "te" ? "Peru + 10-digit mobile number isthe Owner View card appear avuthundhi." : "Enter name + 10-digit Indian mobile to trigger the Owner View card.") + "</p>" +
+      "<input type='text' name='cname' placeholder='Your name (e.g. Swapna)' aria-label='Your name'>" +
+      "<input type='tel' name='cphone' inputmode='tel' placeholder='10-digit mobile (e.g. 9876543210)' aria-label='10-digit Indian mobile number'>" +
+      "<p class='lead-err' role='alert'></p>" +
+      "<button type='submit'>Send Enquiry</button>";
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var nameVal = form.elements.cname.value.trim();
+      var digits = form.elements.cphone.value.trim().replace(/\D/g, "").replace(/^91(?=\d{10}$)/, "");
+      var err = form.querySelector(".lead-err");
+      if (nameVal.length < 2) { err.textContent = lastLang === "te" ? "Please mee peru enter cheyyandi." : "Please enter your name (min 2 letters)."; err.style.display = "block"; form.elements.cname.focus(); return; }
+      if (!/^[6-9]\d{9}$/.test(digits)) { err.textContent = lastLang === "te" ? "Correct 10-digit Indian mobile number ivvandi." : "Please enter a valid 10-digit Indian mobile number."; err.style.display = "block"; form.elements.cphone.focus(); return; }
+      err.style.display = "none"; form.classList.add("done");
+      form.querySelector("button[type='submit']").disabled = true;
+      form.querySelector("button[type='submit']").textContent = "Enquiry Captured";
+
+      document.getElementById("owner-name").textContent = nameVal;
+      document.getElementById("owner-phone").textContent = "+91 " + digits.slice(0, 5) + " " + digits.slice(5);
+      document.getElementById("owner-question").textContent = lastQuestion;
+      document.getElementById("owner-time").textContent = "Today, " + nowTime();
+      document.getElementById("owner-empty").style.display = "none";
+      document.getElementById("owner-notif").classList.add("show");
+      var op = document.getElementById("owner-panel"); op.classList.add("highlight");
+
+      addMessage(lastLang === "te" ? "Dhanyavadalu, " + nameVal + " andi! Mee sample enquiry Owner View card lo appear ayindhi." : "Thank you, " + nameVal + ". Your sample enquiry is now visible on the Owner View card.", "bot", [
+        { label: "View Owner Card", cls: "primary", onClick: function () { closeChat(); setTimeout(function () { op.scrollIntoView({ behavior: "smooth", block: "center" }); if (window.gsap && !prefersReduced()) window.gsap.fromTo("#owner-notif", { scale: 0.94, opacity: 0.6 }, { scale: 1, opacity: 1, duration: 0.55, ease: "back.out(1.6)" }); }, 220); } }
+      ]);
+      toast("New enquiry received — check Owner View");
+    });
+    body.appendChild(form); scrollBottom();
+  }
+  function botRespond(text, actions, askLead) {
+    var t = document.createElement("div"); t.className = "typing"; t.setAttribute("aria-label", "Assistant is typing"); t.innerHTML = "<i></i><i></i><i></i>";
+    body.appendChild(t); scrollBottom();
+    setTimeout(function () { t.remove(); addMessage(text, "bot", actions); if (askLead) setTimeout(appendLeadCard, 280); }, prefersReduced() ? 120 : 580);
+  }
+  function handleAsk(raw) {
+    var q = (raw || "").trim(); if (!q) return;
+    lastQuestion = q; addMessage(q, "user");
+    var lang = detectLang(q); lastLang = lang;
+    var intent = detectIntent(q);
+    if (intent === "greet") botRespond(BIZ.greet, null, false);
+    else if (intent === "unknown") {
+      botRespond(BIZ.unknown[lang], [
+        { label: "Call (Sample)", href: BIZ.telUrl, cls: "primary" },
+        { label: "WhatsApp", href: BIZ.waUrl, target: "_blank", cls: "wa-mini" },
+        { label: "Leave Number", onClick: function () { leadShown = false; appendLeadCard(); } }
+      ], false);
+    } else botRespond(BIZ.answers[intent][lang], null, true);
+  }
+  function renderChips() {
+    chipsEl.innerHTML = "";
+    BIZ.chips.forEach(function (q) {
+      var b = document.createElement("button"); b.type = "button"; b.textContent = q;
+      b.addEventListener("click", function () { handleAsk(q); }); chipsEl.appendChild(b);
+    });
+  }
+  function openChat(prefill) {
+    panel.classList.add("open"); backdrop.classList.add("open");
+    if (!initialized) { initialized = true; renderChips(); addMessage(BIZ.greet, "bot"); }
+    if (prefill && typeof prefill === "string") setTimeout(function () { handleAsk(prefill); }, 180);
+    else setTimeout(function () { input.focus({ preventScroll: true }); }, 200);
+  }
+  function closeChat() { panel.classList.remove("open"); backdrop.classList.remove("open"); }
+
+  document.getElementById("chat-fab").addEventListener("click", function () { openChat(); });
+  document.getElementById("cp-close").addEventListener("click", closeChat);
+  backdrop.addEventListener("click", closeChat);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && panel.classList.contains("open")) closeChat(); });
+  document.getElementById("chat-form").addEventListener("submit", function (e) { e.preventDefault(); var v = input.value; input.value = ""; handleAsk(v); });
+  document.querySelectorAll("[data-open-chat]").forEach(function (btn) { btn.addEventListener("click", function () { var q = btn.getAttribute("data-open-chat"); openChat(q && q.length ? q : null); }); });
+  document.querySelectorAll("[data-sample-btn]").forEach(function (btn) { btn.addEventListener("click", function () { toast("Sample button — in the live setup this contacts the client directly."); }); });
+  document.querySelectorAll("[data-sample-link]").forEach(function (link) { link.addEventListener("click", function () { toast("Sample " + link.getAttribute("data-sample-link") + " link — demo number only."); }); });
+
+  window.addEventListener("load", function () {
+    if (prefersReduced()) return;
+    if (window.Lenis) { var lenis = new window.Lenis({ duration: 1.05, smoothWheel: true }); function raf(t) { lenis.raf(t); requestAnimationFrame(raf); } requestAnimationFrame(raf); }
+    if (window.gsap && window.ScrollTrigger) {
+      window.gsap.registerPlugin(window.ScrollTrigger);
+      window.gsap.utils.toArray(".reveal").forEach(function (el) {
+        window.gsap.from(el, { y: 22, opacity: 0, duration: 0.65, ease: "power2.out", scrollTrigger: { trigger: el, start: "top 88%", once: true } });
+      });
+    }
+  });
+})();
+</script>
+</body>
+</html>

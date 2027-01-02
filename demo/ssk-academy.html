@@ -1,0 +1,1136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SSK Academy (Sample) — Bilingual AI Enquiry Assistant Demo</title>
+<meta name="description" content="Sample demo website for a coaching institute showing a bilingual Telugu (Roman) and English AI enquiry assistant with instant lead capture and owner view.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f1e3d'/><path d='M8 21V11l8-4 8 4v10l-8 4-8-4z' fill='none' stroke='%23f59e0b' stroke-width='2'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf9f6;
+    --bg-alt: #f2f0ea;
+    --surface: #ffffff;
+    --ink: #121a2b;
+    --ink-soft: #475267;
+    --ink-muted: #687389;
+    --line: #e4e0d6;
+    --brand: #0f1e3d;
+    --brand-2: #1b3260;
+    --brand-ink: #ffffff;
+    --accent: #d97706;
+    --accent-bright: #f59e0b;
+    --accent-soft: #fef3c7;
+    --accent-ink: #78350f;
+    --ok: #0f766e;
+    --ok-soft: #ccfbf1;
+    --wa: #15803d;
+    --err: #b91c1c;
+    --shadow-sm: 0 2px 8px rgba(15, 30, 61, 0.06);
+    --shadow-md: 0 12px 32px rgba(15, 30, 61, 0.10);
+    --shadow-lg: 0 24px 60px rgba(15, 30, 61, 0.18);
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  img, svg { display: block; max-width: 100%; }
+  button, input, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2.5px solid var(--accent); outline-offset: 2px; }
+
+  .container { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+  @media (min-width: 768px) { .container { padding: 0 32px; } }
+
+  /* ---------- top sample bar ---------- */
+  .sample-bar {
+    background: var(--brand);
+    color: rgba(255,255,255,0.92);
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 8px 16px;
+    text-align: center;
+    letter-spacing: 0.01em;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .sample-bar strong { color: var(--accent-bright); font-weight: 700; }
+  .sample-bar a { text-decoration: underline; text-underline-offset: 3px; margin-left: 6px; color: #fff; font-weight: 600; }
+
+  /* ---------- nav ---------- */
+  .site-header {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(250, 249, 246, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; min-height: 64px;
+  }
+  .brand-mark { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand-icon {
+    width: 38px; height: 38px; border-radius: 10px; flex: none;
+    background: var(--brand); color: var(--accent-bright);
+    display: grid; place-items: center;
+  }
+  .brand-text { min-width: 0; }
+  .brand-text b {
+    display: block; font-size: 0.88rem; font-weight: 800; color: var(--brand);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -0.01em;
+  }
+  .brand-text span {
+    display: block; font-size: 0.72rem; color: var(--ink-muted); font-weight: 600;
+    letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .nav-links { display: none; align-items: center; gap: 24px; font-size: 0.9rem; font-weight: 600; color: var(--ink-soft); }
+  .nav-links a:hover { color: var(--brand); }
+  @media (min-width: 860px) { .nav-links { display: flex; } }
+  .nav-cta {
+    min-height: 44px; padding: 0 16px; border-radius: 999px;
+    border: none; background: var(--brand); color: #fff;
+    font-size: 0.86rem; font-weight: 700; display: inline-flex; align-items: center; gap: 7px;
+    white-space: nowrap; flex: none; transition: transform 0.2s, background 0.2s;
+  }
+  .nav-cta:hover { background: var(--brand-2); transform: translateY(-1px); }
+
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative;
+    padding: 40px 0 56px;
+    background: linear-gradient(165deg, var(--brand) 0%, #15284f 58%, #1d3563 100%);
+    color: #fff;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+  .hero-grid {
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; align-items: center;
+  }
+  @media (min-width: 900px) {
+    .hero { padding: 68px 0 80px; }
+    .hero-grid { grid-template-columns: 1.15fr 0.85fr; gap: 48px; }
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 12px; border-radius: 999px;
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.36);
+    color: #fde68a; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-bright); }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2rem, 5.2vw, 3.35rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin: 18px 0 16px;
+    color: #fff;
+  }
+  .hero h1 em { font-style: italic; color: var(--accent-bright); }
+  .hero-sub {
+    color: rgba(255,255,255,0.82);
+    font-size: 1.02rem;
+    line-height: 1.6;
+    max-width: 540px;
+    margin: 0 0 26px;
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    min-height: 48px; padding: 0 20px; border-radius: 12px;
+    font-size: 0.94rem; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    border: 1.5px solid transparent; transition: transform 0.2s, background 0.2s, border-color 0.2s;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-amber { background: var(--accent-bright); color: #1b1200; }
+  .btn-amber:hover { background: #fbbf24; }
+  .btn-ghost-light { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.24); color: #fff; }
+  .btn-ghost-light:hover { background: rgba(255,255,255,0.14); }
+  .btn-outline { background: transparent; border-color: var(--line); color: var(--ink); }
+  .btn-outline:hover { border-color: var(--brand); color: var(--brand); }
+  .btn-wa { background: #15803d; color: #fff; }
+  .btn-wa:hover { background: #166534; }
+  .btn-brand { background: var(--brand); color: #fff; }
+  .btn-brand:hover { background: var(--brand-2); }
+
+  .hero-meta {
+    display: flex; flex-wrap: wrap; gap: 18px; margin-top: 24px;
+    padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.12);
+    font-size: 0.84rem; color: rgba(255,255,255,0.75);
+  }
+  .hero-meta span { display: inline-flex; align-items: center; gap: 7px; }
+
+  /* ---------- hero visual (CSS + SVG academic card) ---------- */
+  .hero-grid > *, .owner-wrap > *, .visit-card > *, .grid-4 > *, .grid-3 > * { min-width: 0; }
+  .hc-bubble { word-break: break-word; overflow-wrap: anywhere; }
+  .hc-foot { flex-wrap: wrap; }
+  @media (min-width: 640px) { .hc-foot { flex-wrap: nowrap; } }
+  @media (max-width: 480px) {
+    .nav-cta { padding: 0 12px; font-size: 0.8rem; }
+    .hero-actions .btn { padding: 0 15px; font-size: 0.88rem; }
+    .chat-fab { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); min-height: 50px; padding: 0 16px 0 13px; font-size: 0.86rem; }
+  }
+  .hero-visual { position: relative; min-width: 0; max-width: 100%; }
+  .hero-card {
+    background: rgba(255,255,255,0.07);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: 0 24px 60px rgba(4, 10, 24, 0.35);
+  }
+  .hc-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.12); margin-bottom: 14px;
+  }
+  .hc-label { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; color: #fde68a; font-weight: 700; }
+  .hc-badge {
+    font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    background: rgba(20, 184, 166, 0.2); color: #99f6e4; border: 1px solid rgba(20, 184, 166, 0.35);
+  }
+  .hc-chat { display: grid; gap: 10px; }
+  .hc-bubble {
+    padding: 11px 14px; border-radius: 14px; font-size: 0.88rem; line-height: 1.45; max-width: 90%;
+  }
+  .hc-bubble.q { background: rgba(245, 158, 11, 0.18); border: 1px solid rgba(245, 158, 11, 0.32); color: #fff; justify-self: end; border-bottom-right-radius: 4px; }
+  .hc-bubble.a { background: rgba(255,255,255,0.96); color: var(--ink); justify-self: start; border-bottom-left-radius: 4px; }
+  .hc-bubble.a strong { color: var(--brand); }
+  .hc-foot {
+    margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.12);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .hc-foot p { margin: 0; font-size: 0.8rem; color: rgba(255,255,255,0.78); }
+  .hc-try {
+    min-height: 44px; padding: 0 14px; border-radius: 10px; border: none;
+    background: var(--accent-bright); color: #1b1200; font-size: 0.84rem; font-weight: 700; white-space: nowrap;
+  }
+
+  /* ---------- sections ---------- */
+  section.block { padding: 64px 0; }
+  @media (min-width: 768px) { section.block { padding: 84px 0; } }
+  .block-alt { background: var(--bg-alt); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .section-head { max-width: 640px; margin-bottom: 36px; }
+  .section-kicker {
+    font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--accent); margin: 0 0 8px;
+  }
+  .section-head h2 {
+    font-family: var(--font-display); font-weight: 600;
+    font-size: clamp(1.65rem, 3.6vw, 2.4rem); line-height: 1.15; letter-spacing: -0.02em;
+    color: var(--brand); margin: 0 0 10px;
+  }
+  .section-head p { margin: 0; color: var(--ink-soft); font-size: 0.98rem; }
+
+  /* ---------- courses grid ---------- */
+  .grid-4 { display: grid; gap: 18px; grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .grid-4 { grid-template-columns: repeat(4, 1fr); } }
+
+  .course-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md);
+    padding: 22px; display: flex; flex-direction: column; gap: 12px;
+    box-shadow: var(--shadow-sm); transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+  }
+  .course-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: rgba(15, 30, 61, 0.25); }
+  .cc-tag {
+    align-self: flex-start; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink);
+  }
+  .course-card h3 { margin: 0; font-size: 1.12rem; font-weight: 800; color: var(--brand); line-height: 1.25; }
+  .course-card p { margin: 0; font-size: 0.89rem; color: var(--ink-soft); }
+  .cc-price {
+    margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line);
+    display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+  }
+  .cc-price strong { font-size: 1.28rem; font-weight: 800; color: var(--brand); font-variant-numeric: tabular-nums; }
+  .cc-price span { font-size: 0.8rem; color: var(--ink-muted); font-weight: 600; }
+  .cc-time { font-size: 0.82rem; color: var(--ink-soft); display: flex; align-items: center; gap: 6px; }
+  .cc-ask {
+    min-height: 44px; width: 100%; border-radius: 10px; border: 1.5px solid var(--line);
+    background: var(--bg); color: var(--brand); font-size: 0.86rem; font-weight: 700;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+  }
+  .cc-ask:hover { background: var(--brand); border-color: var(--brand); color: #fff; }
+
+  /* ---------- features strip ---------- */
+  .grid-3 { display: grid; gap: 20px; grid-template-columns: 1fr; }
+  @media (min-width: 768px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+  .feature-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md);
+    padding: 24px; box-shadow: var(--shadow-sm);
+  }
+  .feat-icon {
+    width: 44px; height: 44px; border-radius: 12px; margin-bottom: 14px;
+    background: #eef2ff; color: var(--brand); display: grid; place-items: center;
+  }
+  .feature-card h3 { margin: 0 0 6px; font-size: 1.04rem; font-weight: 800; color: var(--brand); }
+  .feature-card p { margin: 0; font-size: 0.9rem; color: var(--ink-soft); }
+
+  /* ---------- owner view showcase ---------- */
+  .owner-wrap {
+    display: grid; gap: 28px; align-items: center;
+  }
+  @media (min-width: 900px) { .owner-wrap { grid-template-columns: 0.92fr 1.08fr; gap: 44px; } }
+  .owner-panel {
+    background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--radius-lg);
+    padding: 22px; box-shadow: var(--shadow-md); position: relative; transition: border-color 0.35s, box-shadow 0.35s;
+  }
+  .owner-panel.highlight {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.2), var(--shadow-lg);
+  }
+  .owner-empty {
+    border: 1.5px dashed var(--line); border-radius: var(--radius-md);
+    padding: 28px 20px; text-align: center; color: var(--ink-soft);
+  }
+  .owner-empty strong { display: block; color: var(--brand); margin-bottom: 6px; font-size: 1rem; }
+  .owner-empty p { margin: 0 0 16px; font-size: 0.9rem; }
+  .owner-notif { display: none; }
+  .owner-notif.show { display: block; }
+  .on-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 12px 16px; border-radius: 12px; background: var(--brand); color: #fff; margin-bottom: 16px;
+  }
+  .on-head-left { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 0.92rem; }
+  .on-pulse { width: 9px; height: 9px; border-radius: 50%; background: var(--accent-bright); box-shadow: 0 0 0 4px rgba(245,158,11,0.28); }
+  .on-head time { font-size: 0.78rem; color: rgba(255,255,255,0.78); font-weight: 500; }
+  .on-grid { display: grid; gap: 10px; }
+  .on-row {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 14px;
+    padding: 10px 12px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line);
+    font-size: 0.9rem;
+  }
+  .on-row span { color: var(--ink-muted); font-weight: 600; flex: none; }
+  .on-row strong { color: var(--ink); font-weight: 700; text-align: right; word-break: break-word; }
+  .on-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+  @media (max-width: 420px) { .on-actions { grid-template-columns: 1fr; } }
+
+  /* ---------- contact / schedule strip ---------- */
+  .visit-card {
+    background: var(--brand); color: #fff; border-radius: var(--radius-lg); padding: 28px;
+    display: grid; gap: 22px; box-shadow: var(--shadow-md);
+  }
+  @media (min-width: 768px) { .visit-card { grid-template-columns: 1.2fr 0.8fr; align-items: center; padding: 40px; } }
+  .visit-card h2 { font-family: var(--font-display); font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 8px; line-height: 1.15; }
+  .visit-card p { margin: 0; color: rgba(255,255,255,0.82); font-size: 0.95rem; }
+  .visit-info { display: grid; gap: 10px; font-size: 0.92rem; }
+  .visit-info div { display: flex; align-items: flex-start; gap: 10px; color: rgba(255,255,255,0.92); }
+
+  /* ---------- footer ---------- */
+  footer.site-footer {
+    background: #0a1428; color: rgba(255,255,255,0.74);
+    padding: 36px 0 calc(96px + env(safe-area-inset-bottom, 0px));
+    font-size: 0.86rem;
+  }
+  .footer-inner { display: grid; gap: 16px; }
+  .footer-note {
+    padding: 16px 18px; border-radius: 12px;
+    background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.24);
+    color: rgba(255,255,255,0.86); line-height: 1.55;
+  }
+  .footer-note strong { color: #fde68a; }
+  .footer-bottom {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+    padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .footer-bottom a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ---------- floating assistant ---------- */
+  .chat-fab {
+    position: fixed; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    z-index: 60; min-height: 56px; padding: 0 20px 0 16px;
+    border-radius: 999px; border: none;
+    background: var(--brand); color: #fff;
+    box-shadow: 0 14px 36px rgba(15, 30, 61, 0.35);
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 700; font-size: 0.92rem;
+    transition: transform 0.2s, background 0.2s;
+  }
+  .chat-fab:hover { background: var(--brand-2); transform: translateY(-2px); }
+  .chat-fab .fab-dot {
+    width: 9px; height: 9px; border-radius: 50%; background: var(--accent-bright);
+    box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.28);
+  }
+  .chat-backdrop {
+    position: fixed; inset: 0; z-index: 69; background: rgba(10, 20, 40, 0.45);
+    backdrop-filter: blur(3px); opacity: 0; pointer-events: none; transition: opacity 0.25s;
+  }
+  .chat-backdrop.open { opacity: 1; pointer-events: auto; }
+  .chat-panel {
+    position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    z-index: 70; width: min(410px, calc(100vw - 24px)); height: min(640px, calc(100dvh - 32px));
+    background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
+    box-shadow: var(--shadow-lg); display: flex; flex-direction: column; overflow: hidden;
+    transform: translateY(20px) scale(0.97); opacity: 0; pointer-events: none;
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+  }
+  .chat-panel.open { transform: translateY(0) scale(1); opacity: 1; pointer-events: auto; }
+  @media (max-width: 480px) {
+    .chat-panel { right: 8px; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); width: calc(100vw - 16px); height: calc(100dvh - 16px); border-radius: 18px; }
+  }
+  .cp-head {
+    background: var(--brand); color: #fff; padding: 14px 16px;
+    display: flex; align-items: center; gap: 11px; flex: none;
+  }
+  .cp-avatar {
+    width: 40px; height: 40px; border-radius: 12px; flex: none;
+    background: var(--accent-bright); color: var(--brand); display: grid; place-items: center;
+  }
+  .cp-who { min-width: 0; flex: 1; }
+  .cp-who b { display: block; font-size: 0.94rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cp-who span { font-size: 0.76rem; color: rgba(255,255,255,0.78); display: flex; align-items: center; gap: 6px; }
+  .cp-who i { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; display: inline-block; }
+  .cp-close {
+    width: 44px; height: 44px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.18);
+    background: transparent; color: #fff; display: grid; place-items: center; flex: none;
+  }
+  .cp-close:hover { background: rgba(255,255,255,0.12); }
+
+  .cp-body {
+    flex: 1; overflow-y: auto; padding: 16px 14px; background: var(--bg);
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .msg {
+    max-width: 88%; padding: 11px 14px 8px; border-radius: 16px;
+    font-size: 0.9rem; line-height: 1.48; white-space: pre-line; word-wrap: break-word;
+    box-shadow: var(--shadow-sm);
+    animation: msgIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .msg.bot { align-self: flex-start; background: var(--surface); border: 1px solid var(--line); border-bottom-left-radius: 4px; color: var(--ink); }
+  .msg.user { align-self: flex-end; background: var(--brand); color: #fff; border-bottom-right-radius: 4px; }
+  .msg .mtime { display: block; text-align: right; font-size: 0.68rem; margin-top: 4px; opacity: 0.65; }
+  .msg-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .msg-actions button, .msg-actions a {
+    min-height: 40px; padding: 0 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+    border: 1px solid var(--line); background: var(--bg); color: var(--brand);
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .msg-actions button.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .msg-actions a.wa-mini { background: #15803d; border-color: #15803d; color: #fff; }
+
+  .lead-inline {
+    align-self: stretch; background: var(--surface); border: 1.5px solid var(--accent);
+    border-radius: 16px; padding: 14px; box-shadow: var(--shadow-sm);
+    display: grid; gap: 9px; animation: msgIn 0.26s ease both;
+  }
+  .lead-inline b { font-size: 0.88rem; color: var(--brand); }
+  .lead-inline p { margin: 0; font-size: 0.79rem; color: var(--ink-soft); }
+  .lead-inline input {
+    min-height: 44px; width: 100%; padding: 0 12px; border-radius: 10px;
+    border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); font-size: 0.92rem;
+  }
+  .lead-inline input:focus { border-color: var(--brand); outline: none; }
+  .lead-err { margin: 0; font-size: 0.78rem; font-weight: 600; color: var(--err); display: none; }
+  .lead-inline button[type="submit"] {
+    min-height: 44px; border: none; border-radius: 10px;
+    background: var(--brand); color: #fff; font-weight: 700; font-size: 0.9rem;
+  }
+  .lead-inline.done { border-color: var(--ok); background: #f0fdfa; }
+
+  .typing {
+    align-self: flex-start; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 14px; border-bottom-left-radius: 4px; padding: 12px 14px;
+    display: inline-flex; gap: 5px;
+  }
+  .typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--ink-muted); animation: blink 1s infinite; }
+  .typing i:nth-child(2) { animation-delay: 0.16s; }
+  .typing i:nth-child(3) { animation-delay: 0.32s; }
+  @keyframes blink { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.95; } }
+  @keyframes msgIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .cp-chips {
+    display: flex; gap: 7px; overflow-x: auto; padding: 10px 12px 6px;
+    background: var(--surface); border-top: 1px solid var(--line); flex: none;
+    scrollbar-width: none;
+  }
+  .cp-chips::-webkit-scrollbar { display: none; }
+  .cp-chips button {
+    flex: none; min-height: 40px; padding: 0 12px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--bg); color: var(--brand);
+    font-size: 0.8rem; font-weight: 600; white-space: nowrap;
+  }
+  .cp-chips button:hover { border-color: var(--brand); background: #eef2ff; }
+  .cp-form {
+    display: flex; gap: 8px; padding: 8px 12px 12px; background: var(--surface); flex: none;
+  }
+  .cp-form input {
+    flex: 1; min-width: 0; min-height: 46px; padding: 0 14px;
+    border-radius: 999px; border: 1.5px solid var(--line); background: var(--bg); font-size: 0.94rem;
+  }
+  .cp-form input:focus { border-color: var(--brand); outline: none; }
+  .cp-form button {
+    width: 46px; height: 46px; flex: none; border-radius: 50%; border: none;
+    background: var(--brand); color: #fff; display: grid; place-items: center;
+  }
+
+  .toast {
+    position: fixed; left: 50%; top: 18px; transform: translateX(-50%) translateY(-16px);
+    z-index: 90; background: var(--brand); color: #fff; padding: 12px 18px;
+    border-radius: 12px; font-size: 0.88rem; font-weight: 600; box-shadow: var(--shadow-lg);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    opacity: 0; pointer-events: none; transition: opacity 0.24s, transform 0.24s;
+    max-width: calc(100vw - 24px); text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="sample-bar">
+  <strong>Sample demo prepared for SSK Academy</strong> — Prices and details on this page are sample data, not SSK Academy's actual fees. Built to show how a bilingual (Roman Telugu + English) AI enquiry assistant works.
+  <a href="https://tejraghuveer.dpdns.org" target="_blank" rel="noopener">tejraghuveer.dpdns.org</a>
+</div>
+
+<header class="site-header">
+  <div class="container nav-inner">
+    <a href="#top" class="brand-mark" aria-label="SSK Academy Sample Home">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      </div>
+      <div class="brand-text">
+        <b>SSK Academy</b>
+        <span>Sample Demo</span>
+      </div>
+    </a>
+    <nav class="nav-links" aria-label="Section navigation">
+      <a href="#courses">Courses</a>
+      <a href="#why-us">Why Us</a>
+      <a href="#owner-view">Owner View</a>
+      <a href="#visit">Timings</a>
+    </nav>
+    <button type="button" class="nav-cta" data-open-chat>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      Ask Assistant
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Sample Coaching Website + AI Assistant</div>
+        <h1>Never miss a parent or student enquiry, even when you're <em>busy</em></h1>
+        <p class="hero-sub">Students and parents ask about Class VI–XII, IIT-JEE Foundation, EAMCET, or Intermediate fees and batch timings at any hour. Our bilingual assistant answers immediately in English or Roman Telugu and captures their name and number for your callback.</p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-amber" data-open-chat>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Ask Assistant
+          </button>
+          <a href="tel:+919000000000" class="btn btn-ghost-light" data-sample-link="Call">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Call
+          </a>
+          <a href="https://wa.me/919000000000?text=Hi%2C%20I%20would%20like%20to%20know%20about%20courses%20and%20fees." target="_blank" rel="noopener" class="btn btn-wa" data-sample-link="WhatsApp">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            WhatsApp
+          </a>
+        </div>
+        <div class="hero-meta">
+          <span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Morning &amp; Evening Batches
+          </span>
+          <span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            Free Demo Class (Sample)
+          </span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-card" aria-label="Example bilingual chat preview">
+          <div class="hc-top">
+            <span class="hc-label">Live Preview</span>
+            <span class="hc-badge">Telugu + English</span>
+          </div>
+          <div class="hc-chat">
+            <div class="hc-bubble q">EAMCET batch fees entha? Timings eppudu?</div>
+            <div class="hc-bubble a">
+              <strong>Sample fee:</strong> ₹18,000 / year.<br>
+              Morning 6:30–8:30 AM or Evening 5:30–7:30 PM (Mon–Sat).<br>
+              Mee peru + phone number isthe callback book chesthanu.
+            </div>
+          </div>
+          <div class="hc-foot">
+            <p>Try asking in your own words — even an unknown question.</p>
+            <button type="button" class="hc-try" data-open-chat="Fees entha?">Try it</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="courses">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="section-kicker">Academic Programs (Sample)</p>
+        <h2>Structured courses with transparent sample fees</h2>
+        <p>Parents can inspect fees and batch timings on the page — or ask the assistant directly in English or Roman Telugu.</p>
+      </div>
+      <div class="grid-4">
+        <article class="course-card reveal">
+          <span class="cc-tag">Classes VI–XII</span>
+          <h3>School Tuition &amp; Board Prep</h3>
+          <p>Maths, Physics, Chemistry, and Science foundations tailored for CBSE and State Board students.</p>
+          <div class="cc-time">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Mon–Sat · 5:00 – 7:00 PM
+          </div>
+          <div class="cc-price"><strong>₹1,800</strong><span>/ month (sample)</span></div>
+          <button type="button" class="cc-ask" data-open-chat="Class VI to XII fees entha?">Ask about this course</button>
+        </article>
+
+        <article class="course-card reveal">
+          <span class="cc-tag">Foundation</span>
+          <h3>IIT-JEE Foundation</h3>
+          <p>Concept-building problem solving for Classes VIII–X alongside regular school syllabus.</p>
+          <div class="cc-time">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Mon–Sat · 6:30 – 8:00 AM
+          </div>
+          <div class="cc-price"><strong>₹14,000</strong><span>/ year (sample)</span></div>
+          <button type="button" class="cc-ask" data-open-chat="IIT-JEE Foundation timings and fees?">Ask about this course</button>
+        </article>
+
+        <article class="course-card reveal">
+          <span class="cc-tag">Entrance</span>
+          <h3>EAMCET Intensive</h3>
+          <p>Daily practice sheets, chapter-wise mock tests, and doubt-clearing sessions for Engineering &amp; Agriculture.</p>
+          <div class="cc-time">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Mon–Sat · 5:30 – 7:30 PM
+          </div>
+          <div class="cc-price"><strong>₹18,000</strong><span>/ year (sample)</span></div>
+          <button type="button" class="cc-ask" data-open-chat="EAMCET batch fees entha?">Ask about this course</button>
+        </article>
+
+        <article class="course-card reveal">
+          <span class="cc-tag">Intermediate</span>
+          <h3>Inter MPC / BiPC</h3>
+          <p>Full-year academic coaching with weekly revision tests and parent progress check-ins.</p>
+          <div class="cc-time">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Morning 7:00 AM · Evening 5:00 PM
+          </div>
+          <div class="cc-price"><strong>₹12,000</strong><span>/ year (sample)</span></div>
+          <button type="button" class="cc-ask" data-open-chat="Intermediate MPC BiPC details cheppandi">Ask about this course</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block block-alt" id="why-us">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="section-kicker">How This Setup Helps</p>
+        <h2>Clear answers for parents. Less phone interruption for you.</h2>
+        <p>Built around the questions coaching owners repeat every single day during admission season.</p>
+      </div>
+      <div class="grid-3">
+        <div class="feature-card reveal">
+          <div class="feat-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8l6 6"/><path d="M4 14l6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="M22 22l-5-10-5 10"/><path d="M14 18h6"/></svg>
+          </div>
+          <h3>English &amp; Roman Telugu</h3>
+          <p>Replies in the same language the parent uses. No confusing menus, no forcing English on busy families.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feat-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Honest when unsure</h3>
+          <p>Answers strictly from your approved fees, timings, and rules. If a question is outside that list, it points to Call or WhatsApp.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feat-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10"/><path d="M7 12h6"/><path d="M7 16h4"/></svg>
+          </div>
+          <h3>Structured lead capture</h3>
+          <p>Collects student or parent name, verified 10-digit mobile number, and the exact question asked so you call back prepared.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="owner-view">
+    <div class="container owner-wrap">
+      <div class="reveal">
+        <p class="section-kicker">Owner View (On-Page Demo)</p>
+        <h2 style="font-family:var(--font-display);font-size:clamp(1.65rem,3.4vw,2.3rem);line-height:1.15;color:var(--brand);margin:0 0 12px;">See the enquiry land the moment a parent submits</h2>
+        <p style="color:var(--ink-soft);margin:0 0 20px;">Open the assistant, ask about fees or a demo class, then share a sample name and 10-digit number inside the chat. Your live owner card appears right here with the question asked and timestamp.</p>
+        <button type="button" class="btn btn-brand" data-open-chat="Free demo class undha?">Start Demo Enquiry</button>
+      </div>
+
+      <div class="owner-panel reveal" id="owner-panel" aria-live="polite">
+        <div class="owner-empty" id="owner-empty">
+          <strong>Waiting for a sample enquiry</strong>
+          <p>Ask a question in the assistant and enter a sample name + 10-digit phone number inside chat to trigger this notification.</p>
+          <button type="button" class="btn btn-outline" data-open-chat>Open Assistant</button>
+        </div>
+
+        <div class="owner-notif" id="owner-notif">
+          <div class="on-head">
+            <div class="on-head-left">
+              <span class="on-pulse" aria-hidden="true"></span>
+              <span>New enquiry received</span>
+            </div>
+            <time id="owner-time">Today</time>
+          </div>
+          <div class="on-grid">
+            <div class="on-row"><span>Business</span><strong>SSK Academy (Sample)</strong></div>
+            <div class="on-row"><span>Customer</span><strong id="owner-name">—</strong></div>
+            <div class="on-row"><span>Phone</span><strong id="owner-phone">—</strong></div>
+            <div class="on-row"><span>Question asked</span><strong id="owner-question">—</strong></div>
+            <div class="on-row"><span>Channel</span><strong>On-page demo view</strong></div>
+          </div>
+          <div class="on-actions">
+            <button type="button" class="btn btn-brand" data-sample-btn>Call Customer (Sample)</button>
+            <button type="button" class="btn btn-wa" data-sample-btn>WhatsApp (Sample)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="visit" style="padding-top:16px;">
+    <div class="container">
+      <div class="visit-card reveal">
+        <div>
+          <h2>Visit or book a free demo class (Sample)</h2>
+          <p>Use the assistant for instant answers on batch timings and fees, or tap Call / WhatsApp for sample contact actions.</p>
+        </div>
+        <div class="visit-info">
+          <div>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" style="flex:none;margin-top:2px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>2nd Floor, Sample Main Road, Rajahmundry (demo address)</span>
+          </div>
+          <div>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" style="flex:none;margin-top:2px;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Mon–Sat: Morning 6:30–9:00 AM · Evening 5:00–8:00 PM · Sun closed</span>
+          </div>
+          <div>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" style="flex:none;margin-top:2px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>+91 90000 00000 (sample placeholder)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-note">
+      <strong>Sample disclaimer:</strong> This is a sample demo prepared for SSK Academy for demonstration only. Prices and details shown are sample data, not SSK Academy's actual fees or timings. All fees, batch timings, offers, phone numbers, and address details are sample data. The Owner View card appears on this page only — no WhatsApp API auto-notification is configured in this static demo, and nothing you type is stored or sent to any server.
+    </div>
+    <div class="footer-bottom">
+      <span>Demo by Tej · Rajahmundry</span>
+      <a href="https://tejraghuveer.dpdns.org" target="_blank" rel="noopener">Back to tejraghuveer.dpdns.org</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating Chat Button -->
+<button type="button" class="chat-fab" id="chat-fab" aria-label="Open bilingual enquiry assistant">
+  <span class="fab-dot" aria-hidden="true"></span>
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  <span>Ask Assistant</span>
+</button>
+
+<div class="chat-backdrop" id="chat-backdrop"></div>
+
+<section class="chat-panel" id="chat-panel" role="dialog" aria-modal="true" aria-labelledby="cp-title">
+  <header class="cp-head">
+    <div class="cp-avatar" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+    </div>
+    <div class="cp-who">
+      <b id="cp-title">SSK Academy Assistant</b>
+      <span><i></i>Sample demo · English &amp; Roman Telugu</span>
+    </div>
+    <button type="button" class="cp-close" id="cp-close" aria-label="Close assistant">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </header>
+
+  <div class="cp-body" id="chat-body" aria-live="polite"></div>
+
+  <div class="cp-chips" id="chat-chips" aria-label="Quick questions"></div>
+
+  <form class="cp-form" id="chat-form">
+    <input type="text" id="chat-input" autocomplete="off" enterkeyhint="send" placeholder="Ask fees, timings, location..." aria-label="Type your question">
+    <button type="submit" aria-label="Send message">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </button>
+  </form>
+</section>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
+<script>
+"use strict";
+(function () {
+  var BIZ = {
+    name: "SSK Academy (Sample)",
+    waUrl: "https://wa.me/919000000000?text=Hi%2C%20I%20have%20an%20enquiry%20about%20courses%20(sample%20demo).",
+    telUrl: "tel:+919000000000",
+    greet: "Namaste! Welcome to SSK Academy (Sample Demo).\nAsk about fees, batch timings, courses, demo class, or location — in English or Roman Telugu.",
+    answers: {
+      fees: {
+        en: "Sample fees (demo prices):\n- Class VI to XII Tuition: Rs 1,800 / month\n- IIT-JEE Foundation: Rs 14,000 / year\n- EAMCET Intensive: Rs 18,000 / year\n- Intermediate MPC / BiPC: Rs 12,000 / year\n\nFees depend on the course and batch. Share your name and number below and our team will call you.",
+        te: "Sample fees andi (ivi demo prices matrame):\n- Class VI to XII Tuition: Rs 1,800 / month\n- IIT-JEE Foundation: Rs 14,000 / year\n- EAMCET Intensive: Rs 18,000 / year\n- Intermediate MPC / BiPC: Rs 12,000 / year\n\nExact fee course meedha depend avuthundhi. Mee peru, phone number isthe call chestharu."
+      },
+      timings: {
+        en: "Sample batch timings:\n- Morning: 6:30 AM to 9:00 AM\n- Evening: 5:00 PM to 8:00 PM\n- Monday to Saturday (Sunday closed)\n\nOffice hours: 9:00 AM to 8:00 PM.",
+        te: "Sample batch timings andi:\n- Morning: 6:30 AM nunchi 9:00 AM varaku\n- Evening: 5:00 PM nunchi 8:00 PM varaku\n- Monday nunchi Saturday varaku (Sunday holiday)\n\nOffice timings: 9:00 AM nunchi 8:00 PM."
+      },
+      location: {
+        en: "Sample location: 2nd Floor, Sample Main Road, Rajahmundry (demo address only).\n\nIn a real setup, this sends your exact street address and Google Maps pin.",
+        te: "Sample location andi: 2nd Floor, Sample Main Road, Rajahmundry (idhi demo address matrame).\n\nReal setup lo mee exact address + Google Maps link vasthundhi."
+      },
+      courses: {
+        en: "Sample courses offered:\n- School Tuition (Classes VI to XII)\n- IIT-JEE Foundation (Classes VIII to X)\n- EAMCET Intensive (MPC / BiPC)\n- Intermediate MPC & BiPC\n\nWhich class or exam are you asking for?",
+        te: "Sample courses andi:\n- School Tuition (Classes VI to XII)\n- IIT-JEE Foundation (Classes VIII to X)\n- EAMCET Intensive (MPC / BiPC)\n- Intermediate MPC & BiPC\n\nMeeku ye class leda exam kosam kavali andi?"
+      },
+      booking: {
+        en: "Happy to help book a free sample demo class or admission callback. Please share your name and 10-digit mobile number right here.",
+        te: "Tapakunda andi! Free sample demo class leda admission callback kosam kindha mee peru, 10-digit mobile number ivvandi."
+      },
+      offers: {
+        en: "Sample offer (demo): 3 free demo classes before confirming admission. In a real setup, only offers you approve are shared here.",
+        te: "Sample offer andi (demo): admission confirm chese mundu 3 free demo classes. Real setup lo meeru approve chesina offers matrame chupisthundhi."
+      }
+    },
+    unknown: {
+      en: "I don't have that exact detail in my approved list, so I won't guess. Please call or WhatsApp the academy directly, or leave your number for a callback.",
+      te: "Sorry andi, aa exact vishayam naa approved details lo ledhu, kabatti guess cheyyanu. Direct ga call leda WhatsApp cheyyandi, leda mee number ivvandi."
+    },
+    chips: [
+      "Fees entha?",
+      "Timings?",
+      "Location ekkada?",
+      "Free demo class?",
+      "Hostel undha?"
+    ]
+  };
+
+  var TEL_WORDS = ["entha", "enti", "eppudu", "ekkada", "undha", "undi", "cheppandi", "kavali", "meeru", "mee ", "andi", "emi ", "em ", "gurinchi", "ledha", "avuthundha", "chestharu", "ivvandi", "namaste", "cheyyali", "ela", "unna"];
+  var panel = document.getElementById("chat-panel");
+  var backdrop = document.getElementById("chat-backdrop");
+  var fab = document.getElementById("chat-fab");
+  var body = document.getElementById("chat-body");
+  var chipsEl = document.getElementById("chat-chips");
+  var input = document.getElementById("chat-input");
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  var initialized = false;
+  var lastQuestion = "General enquiry";
+  var lastLang = "en";
+  var leadShown = false;
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 3400);
+  }
+  function nowTime() {
+    var d = new Date(), h = d.getHours(), m = d.getMinutes(), ap = h >= 12 ? "PM" : "AM";
+    h = h % 12 || 12;
+    return h + ":" + (m < 10 ? "0" : "") + m + " " + ap;
+  }
+  function scrollBottom() { body.scrollTop = body.scrollHeight; }
+
+  function detectLang(q) {
+    var s = " " + q.toLowerCase() + " ";
+    for (var i = 0; i < TEL_WORDS.length; i++) {
+      if (s.indexOf(TEL_WORDS[i]) !== -1) return "te";
+    }
+    return "en";
+  }
+  function hasAny(s, words) {
+    for (var i = 0; i < words.length; i++) {
+      if (s.indexOf(words[i]) !== -1) return true;
+    }
+    return false;
+  }
+  function detectIntent(q) {
+    var s = q.toLowerCase();
+    if (hasAny(s, ["hostel", "bus", "transport", "van", "rank", "guarantee", "scholarship", "refund", "ac room"])) return "unknown";
+    if (hasAny(s, ["offer", "discount", "free demo", "demo class", "demo"])) return "offers";
+    if (hasAny(s, ["book", "admission", "join", "enroll", "callback", "call me", "register"])) return "booking";
+    if (hasAny(s, ["fee", "fees", "price", "cost", "charge", "rate", "entha", "amount"])) return "fees";
+    if (hasAny(s, ["timing", "time", "batch", "open", "close", "eppudu", "sunday", "morning", "evening", "hours"])) return "timings";
+    if (hasAny(s, ["location", "address", "ekkada", "where", "map", "route"])) return "location";
+    if (hasAny(s, ["course", "class", "eamcet", "iit", "jee", "inter", "mpc", "bipc", "tuition", "subject", "emi unnayi"])) return "courses";
+    if (hasAny(s, ["hi", "hello", "hey", "namaste"])) return "greet";
+    return "unknown";
+  }
+
+  function addMessage(text, who, actions) {
+    var el = document.createElement("div");
+    el.className = "msg " + who;
+    el.appendChild(document.createTextNode(text));
+    if (actions && actions.length) {
+      var row = document.createElement("div");
+      row.className = "msg-actions";
+      actions.forEach(function (a) {
+        var node;
+        if (a.href) {
+          node = document.createElement("a");
+          node.href = a.href;
+          if (a.target) { node.target = a.target; node.rel = "noopener"; }
+          if (a.cls) node.className = a.cls;
+          node.textContent = a.label;
+          node.addEventListener("click", function () { toast("Sample contact action — demo number only."); });
+        } else {
+          node = document.createElement("button");
+          node.type = "button";
+          if (a.cls) node.className = a.cls;
+          node.textContent = a.label;
+          node.addEventListener("click", a.onClick);
+        }
+        row.appendChild(node);
+      });
+      el.appendChild(row);
+    }
+    var tm = document.createElement("span");
+    tm.className = "mtime";
+    tm.textContent = nowTime();
+    el.appendChild(tm);
+    body.appendChild(el);
+    scrollBottom();
+  }
+
+  function appendLeadCard() {
+    if (leadShown) return;
+    leadShown = true;
+    var form = document.createElement("form");
+    form.className = "lead-inline";
+    form.noValidate = true;
+    var heading = lastLang === "te" ? "Mee callback book cheyyandi (Sample)" : "Share details for a callback (Sample)";
+    var sub = lastLang === "te" ? "Peru + 10-digit mobile number isthe Owner View card page lo kanipisthundhi." : "Enter name + 10-digit Indian mobile to see the Owner View card live on this page.";
+    form.innerHTML =
+      "<b>" + heading + "</b>" +
+      "<p>" + sub + "</p>" +
+      "<input type='text' name='cname' placeholder='Your name (e.g. Karthik)' aria-label='Your name' autocomplete='name'>" +
+      "<input type='tel' name='cphone' inputmode='tel' placeholder='10-digit mobile (e.g. 9876543210)' aria-label='10-digit Indian mobile number' autocomplete='tel'>" +
+      "<p class='lead-err' role='alert'></p>" +
+      "<button type='submit'>" + (lastLang === "te" ? "Send Enquiry" : "Send Enquiry") + "</button>";
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var nameVal = form.elements.cname.value.trim();
+      var digits = form.elements.cphone.value.trim().replace(/\D/g, "").replace(/^91(?=\d{10}$)/, "");
+      var err = form.querySelector(".lead-err");
+      if (nameVal.length < 2) {
+        err.textContent = lastLang === "te" ? "Please mee peru enter cheyyandi (min 2 letters)." : "Please enter your name (at least 2 letters).";
+        err.style.display = "block";
+        form.elements.cname.focus();
+        return;
+      }
+      if (!/^[6-9]\d{9}$/.test(digits)) {
+        err.textContent = lastLang === "te" ? "Correct 10-digit Indian mobile number enter cheyyandi." : "Please enter a valid 10-digit Indian mobile number.";
+        err.style.display = "block";
+        form.elements.cphone.focus();
+        return;
+      }
+      err.style.display = "none";
+      form.classList.add("done");
+      form.querySelector("button[type='submit']").disabled = true;
+      form.querySelector("button[type='submit']").textContent = "Enquiry Captured";
+
+      document.getElementById("owner-name").textContent = nameVal;
+      document.getElementById("owner-phone").textContent = "+91 " + digits.slice(0, 5) + " " + digits.slice(5);
+      document.getElementById("owner-question").textContent = lastQuestion;
+      document.getElementById("owner-time").textContent = "Today, " + nowTime();
+      document.getElementById("owner-empty").style.display = "none";
+      document.getElementById("owner-notif").classList.add("show");
+      var op = document.getElementById("owner-panel");
+      op.classList.add("highlight");
+
+      var reply = lastLang === "te"
+        ? "Dhanyavadalu, " + nameVal + " andi! Mee sample enquiry Owner View card lo appear ayindhi."
+        : "Thank you, " + nameVal + ". Your sample enquiry is now live on the Owner View card on this page.";
+      addMessage(reply, "bot", [
+        {
+          label: "View Owner Card",
+          cls: "primary",
+          onClick: function () {
+            closeChat();
+            setTimeout(function () {
+              op.scrollIntoView({ behavior: "smooth", block: "center" });
+              if (window.gsap && !prefersReduced()) {
+                window.gsap.fromTo("#owner-notif", { scale: 0.94, opacity: 0.6 }, { scale: 1, opacity: 1, duration: 0.55, ease: "back.out(1.6)" });
+              }
+            }, 220);
+          }
+        }
+      ]);
+      toast("New enquiry received — check Owner View");
+    });
+    body.appendChild(form);
+    scrollBottom();
+  }
+
+  function botRespond(text, actions, askLeadAfter) {
+    var typing = document.createElement("div");
+    typing.className = "typing";
+    typing.setAttribute("aria-label", "Assistant is typing");
+    typing.innerHTML = "<i></i><i></i><i></i>";
+    body.appendChild(typing);
+    scrollBottom();
+    setTimeout(function () {
+      typing.remove();
+      addMessage(text, "bot", actions);
+      if (askLeadAfter) {
+        setTimeout(appendLeadCard, 280);
+      }
+    }, prefersReduced() ? 120 : 580);
+  }
+
+  function handleAsk(raw) {
+    var q = (raw || "").trim();
+    if (!q) return;
+    lastQuestion = q;
+    addMessage(q, "user");
+    var lang = detectLang(q);
+    lastLang = lang;
+    var intent = detectIntent(q);
+
+    if (intent === "greet") {
+      botRespond(BIZ.greet, null, false);
+    } else if (intent === "unknown") {
+      botRespond(BIZ.unknown[lang], [
+        { label: "Call (Sample)", href: BIZ.telUrl, cls: "primary" },
+        { label: "WhatsApp", href: BIZ.waUrl, target: "_blank", cls: "wa-mini" },
+        { label: "Leave Number", onClick: function () { leadShown = false; appendLeadCard(); } }
+      ], false);
+    } else if (intent === "booking") {
+      botRespond(BIZ.answers.booking[lang], null, true);
+    } else {
+      botRespond(BIZ.answers[intent][lang], null, true);
+    }
+  }
+
+  function renderChips() {
+    chipsEl.innerHTML = "";
+    BIZ.chips.forEach(function (q) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = q;
+      b.addEventListener("click", function () { handleAsk(q); });
+      chipsEl.appendChild(b);
+    });
+  }
+
+  function openChat(prefill) {
+    panel.classList.add("open");
+    backdrop.classList.add("open");
+    if (!initialized) {
+      initialized = true;
+      renderChips();
+      addMessage(BIZ.greet, "bot");
+    }
+    if (prefill && typeof prefill === "string") {
+      setTimeout(function () { handleAsk(prefill); }, 180);
+    } else {
+      setTimeout(function () { input.focus({ preventScroll: true }); }, 200);
+    }
+  }
+  function closeChat() {
+    panel.classList.remove("open");
+    backdrop.classList.remove("open");
+  }
+  function prefersReduced() {
+    return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  fab.addEventListener("click", function () { openChat(); });
+  document.getElementById("cp-close").addEventListener("click", closeChat);
+  backdrop.addEventListener("click", closeChat);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && panel.classList.contains("open")) closeChat();
+  });
+  document.getElementById("chat-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var val = input.value;
+    input.value = "";
+    handleAsk(val);
+  });
+  document.querySelectorAll("[data-open-chat]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var q = btn.getAttribute("data-open-chat");
+      openChat(q && q.length ? q : null);
+    });
+  });
+  document.querySelectorAll("[data-sample-btn]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      toast("Sample button — in the live setup this contacts the customer directly.");
+    });
+  });
+  document.querySelectorAll("[data-sample-link]").forEach(function (link) {
+    link.addEventListener("click", function () {
+      toast("Sample " + link.getAttribute("data-sample-link") + " link — demo number only.");
+    });
+  });
+
+  window.addEventListener("load", function () {
+    if (prefersReduced()) return;
+    if (window.Lenis) {
+      var lenis = new window.Lenis({ duration: 1.05, smoothWheel: true });
+      function raf(t) { lenis.raf(t); requestAnimationFrame(raf); }
+      requestAnimationFrame(raf);
+    }
+    if (window.gsap && window.ScrollTrigger) {
+      window.gsap.registerPlugin(window.ScrollTrigger);
+      window.gsap.utils.toArray(".reveal").forEach(function (el) {
+        window.gsap.from(el, {
+          y: 22, opacity: 0, duration: 0.65, ease: "power2.out",
+          scrollTrigger: { trigger: el, start: "top 88%", once: true }
+        });
+      });
+    }
+  });
+})();
+</script>
+</body>
+</html>
